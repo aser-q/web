@@ -216,8 +216,8 @@ body,header{transition:background-color .3s,color .3s,border-color .3s}
       <p class="intro">Ready for a 15-week cooperative training placement from January to May 2027.</p>
       <div class="actions">
         <a class="btn primary" href="#projects">View Projects</a>
-        <!-- cv.pdf must sit in the same folder as index.html -->
-        <a class="btn ghost" href="cv.pdf" download>Download CV</a>
+        <!-- cv.pdf (English) and cv-ar.pdf (Arabic) must sit in the same folder as index.html. The Arabic one opens when the site is in Arabic. -->
+        <a class="btn ghost" id="cv-link" href="cv.pdf" data-href-en="cv.pdf" data-href-ar="cv-ar.pdf" download>Download CV</a>
       </div>
     </div>
     <aside class="status" aria-label="Quick facts">
@@ -500,6 +500,7 @@ function setLang(l) {
   root.lang = l;
   root.dir = l === 'ar' ? 'rtl' : 'ltr';
   langBtn.textContent = l === 'ar' ? 'English' : 'العربية';
+  const cv = $('cv-link'); cv.href = l === 'ar' ? cv.dataset.hrefAr : cv.dataset.hrefEn;   // Arabic CV in Arabic mode
   store.set('lang', l);
 }
 langBtn.addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
