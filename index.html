@@ -303,16 +303,24 @@ body,header{transition:background-color .3s,color .3s,border-color .3s}
       </div>
     </article>
 
-    <!-- PROJECT 2: the game. The four games are its four stages. Optional screenshot: images/game-final.png -->
+    <!-- PROJECT 2: the game. The four games are its four stages. The poster is easy-hack-game.jpg -->
     <article class="project" data-cat="games">
-      <h3>Easy Hack Game: Final Edition</h3>
-      <p class="meta"><strong>Personal project</strong>, four stages in one game.</p>
-      <p>One hacking game made of four stages played back to back, each with its own countdown timer. Clear a stage to unlock the next one, and retry a stage if you fail. Each stage can also be played on its own.</p>
-      <ul class="tech" aria-label="Technologies">
-        <li>HTML</li><li>CSS</li><li>JavaScript</li>
-      </ul>
-      <div class="pshot"><img src="images/game-final.png" alt="Easy Hack Game: Final Edition screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
-      <a class="btn primary" href="https://aser-q.github.io/easy-hack-game/" target="_blank" rel="noopener">Play Full Game</a>
+      <div class="project-grid">
+        <div class="project-text">
+          <h3>Easy Hack Game: Final Edition</h3>
+          <p class="meta"><strong>Personal project</strong>, four stages in one game.</p>
+          <p>One hacking game made of four stages played back to back, each with its own countdown timer. Clear a stage to unlock the next one, and retry a stage if you fail. Each stage can also be played on its own.</p>
+          <ul class="tech" aria-label="Technologies">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+          </ul>
+          <a class="btn primary" href="https://aser-q.github.io/easy-hack-game/" target="_blank" rel="noopener">Play Full Game</a>
+        </div>
+        <!-- Poster file: easy-hack-game.jpg (next to index.html, or inside an "images" folder). Same poster in English and Arabic. -->
+        <figure class="poster" id="game-poster" hidden>
+          <button type="button" id="game-poster-btn" aria-label="Enlarge game poster"><img id="game-poster-img" src="easy-hack-game.jpg" alt="Easy Hack Game: Final Edition, the four stages" width="1400" height="1867"></button>
+          <figcaption>Click the poster to enlarge</figcaption>
+        </figure>
+      </div>
       <h4 class="sub">The four stages</h4>
       <div class="games">
         <div class="game">
@@ -442,24 +450,30 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('main section[id]').forEach(sec => io.observe(sec));
 }
 
-/* ===== Project poster: English / Arabic version + click to enlarge ===== */
-const posterFig = $('poster'), posterImg = $('poster-img'), lightbox = $('lightbox');
-posterImg.addEventListener('load', () => { posterFig.hidden = false; });
-// Looks for the poster next to index.html first, then inside an "images" folder.
-let posterLang = 'en', posterTry = 0;
-const posterPaths = l => ['easy-support-' + l + '.jpg', 'images/easy-support-' + l + '.jpg'];
-posterImg.addEventListener('error', () => {
-  const paths = posterPaths(posterLang);
-  if (posterTry < paths.length - 1) { posterTry++; posterImg.src = paths[posterTry]; }
-  else posterFig.hidden = true;                  // no file found: hide the poster
-});
-function setPoster(l) {
-  posterLang = l; posterTry = 0; posterFig.hidden = true;   // hidden until the right file has loaded
-  posterImg.alt = l === 'ar' ? 'ملصق مشروع Easy Support & Monitoring' : 'Easy Support & Monitoring project poster';
-  posterImg.src = posterPaths(l)[0];
+/* ===== Project posters: look next to index.html first, then in "images"; click to enlarge ===== */
+const lightbox = $('lightbox');
+function initPoster(figId, imgId, btnId, base, alts) {
+  const fig = $(figId), img = $(imgId);
+  let lang = 'en', tryNo = 0;
+  const paths = () => { const f = base(lang); return [f + '.jpg', 'images/' + f + '.jpg']; };
+  img.addEventListener('load', () => { fig.hidden = false; });
+  img.addEventListener('error', () => {
+    const p = paths();
+    if (tryNo < p.length - 1) { tryNo++; img.src = p[tryNo]; } else fig.hidden = true;   // no file found: hide
+  });
+  $(btnId).addEventListener('click', () => { lightbox.querySelector('img').src = img.src; lightbox.querySelector('img').alt = img.alt; lightbox.classList.add('open'); });
+  return { set(l) { lang = l; tryNo = 0; fig.hidden = true; img.alt = alts[l]; img.src = paths()[0]; } };
 }
+const posters = [
+  // graduation project: one poster per language (easy-support-en.jpg / easy-support-ar.jpg)
+  initPoster('poster', 'poster-img', 'poster-btn', l => 'easy-support-' + l,
+    { en: 'Easy Support & Monitoring project poster', ar: 'ملصق مشروع Easy Support & Monitoring' }),
+  // game project: the same poster in both languages (easy-hack-game.jpg)
+  initPoster('game-poster', 'game-poster-img', 'game-poster-btn', () => 'easy-hack-game',
+    { en: 'Easy Hack Game: Final Edition, the four stages', ar: 'ملصق لعبة Easy Hack Game: Final Edition ومراحلها الأربع' })
+];
+function setPoster(l) { posters.forEach(p => p.set(l)); }
 setPoster('en');
-$('poster-btn').addEventListener('click', () => { lightbox.querySelector('img').src = posterImg.src; lightbox.classList.add('open'); });
 lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
 
