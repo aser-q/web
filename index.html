@@ -119,6 +119,17 @@ nav ul a:hover,nav ul a.active{color:var(--accent-ink);border-color:var(--accent
 #contact p{margin-bottom:1.25rem;max-width:60ch}
 footer{border-top:1px solid var(--line);padding:1.75rem 0;text-align:center;font-size:.9rem}
 
+/* ===== PROJECT POSTER + LIGHTBOX ===== */
+.project-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+.project-grid:has(.poster:not([hidden])){grid-template-columns:1fr minmax(240px,320px);align-items:start}
+.poster{margin:0}
+.poster button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);cursor:zoom-in}
+.poster img{display:block;width:100%;height:auto}
+.lightbox{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:1rem;background:rgba(5,8,14,.9);overflow:auto;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{width:min(100%,900px);height:auto;border-radius:8px;margin:auto}
+@media (max-width:800px){.project-grid:has(.poster:not([hidden])){grid-template-columns:1fr}.poster{max-width:420px}}
+
 /* ===== MOTION + GLOW (soft, no heavy effects) ===== */
 .hero{position:relative;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -272,15 +283,22 @@ body,header{transition:background-color .3s,color .3s,border-color .3s}
       <button type="button" data-filter="games" aria-pressed="false">Mini-Games</button>
     </div>
 
-    <!-- PROJECT 1: graduation project. Optional screenshot: images/easy-support.png -->
+    <!-- PROJECT 1: graduation project. Poster files: images/easy-support-en.jpg (English) and images/easy-support-ar.jpg (Arabic).
+         The poster switches with the site language; click it to enlarge. If a file is missing, the poster is hidden. -->
     <article class="project" data-cat="it">
-      <h3>Easy Support &amp; Monitoring</h3>
-      <p class="meta"><strong>Graduation project</strong> at Jubail Industrial College (JIC), team of 5 students. Grade: Excellent.</p>
-      <p>An internal web system for IT support and server room monitoring. My part of the project covered Managed Devices, Maintenance Records, and Data Center tracking (server rooms and racks).</p>
-      <ul class="tech" aria-label="Technologies">
-        <li>Python</li><li>Flask</li><li>SQLite</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
-      </ul>
-      <div class="pshot"><img src="images/easy-support.png" alt="Easy Support &amp; Monitoring screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
+      <div class="project-grid">
+        <div class="project-text">
+          <h3>Easy Support &amp; Monitoring</h3>
+          <p class="meta"><strong>Graduation project</strong> at Jubail Industrial College (JIC), team of 5 students. Grade: Excellent.</p>
+          <p>An internal web system for IT support and server room monitoring. My part of the project covered Managed Devices, Maintenance Records, and Data Center tracking (server rooms and racks).</p>
+          <ul class="tech" aria-label="Technologies">
+            <li>Python</li><li>Flask</li><li>SQLite</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+          </ul>
+        </div>
+        <figure class="poster" id="poster" hidden>
+          <button type="button" id="poster-btn" aria-label="Enlarge project poster"><img id="poster-img" src="images/easy-support-en.jpg" alt="Easy Support &amp; Monitoring project poster" width="1400" height="1867"></button>
+        </figure>
+      </div>
     </article>
 
     <!-- PROJECT 2: the game. The four games are its four stages. Optional screenshot: images/game-final.png -->
@@ -292,32 +310,32 @@ body,header{transition:background-color .3s,color .3s,border-color .3s}
         <li>HTML</li><li>CSS</li><li>JavaScript</li>
       </ul>
       <div class="pshot"><img src="images/game-final.png" alt="Easy Hack Game: Final Edition screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
-      <a class="btn primary" href="https://aser505.github.io/easy-hack-game/" target="_blank" rel="noopener">Play Full Game</a>
+      <a class="btn primary" href="https://aser-q.github.io/easy-hack-game/" target="_blank" rel="noopener">Play Full Game</a>
       <h4 class="sub">The four stages</h4>
       <div class="games">
         <div class="game">
           <div class="thumb"><img src="images/game-memory-grid.png" alt="Stage 1: Memory Grid screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
           <h4>Stage 1: Memory Grid</h4>
           <p>Eight squares of a 5x5 grid light up for a moment. Remember where they were, then find all of them before the 7-second timer ends. One wrong square fails the round.</p>
-          <a class="btn primary" href="https://aser505.github.io/memory-grid/" target="_blank" rel="noopener">Play This Stage</a>
+          <a class="btn primary" href="https://aser-q.github.io/memory-grid/" target="_blank" rel="noopener">Play This Stage</a>
         </div>
         <div class="game">
           <div class="thumb"><img src="images/game-guess-the-code.png" alt="Stage 2: Guess the Code screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
           <h4>Stage 2: Guess the Code</h4>
           <p>Crack a hidden four-digit code in 20 seconds. After each guess, green marks a right digit in the right place, orange a right digit in the wrong place, and no colour a wrong digit.</p>
-          <a class="btn primary" href="https://aser505.github.io/guess-the-code/" target="_blank" rel="noopener">Play This Stage</a>
+          <a class="btn primary" href="https://aser-q.github.io/guess-the-code/" target="_blank" rel="noopener">Play This Stage</a>
         </div>
         <div class="game">
           <div class="thumb"><img src="images/game-follow-pattern.png" alt="Stage 3: Follow Pattern screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
           <h4>Stage 3: Follow Pattern</h4>
           <p>Watch four pads flash in a sequence, then repeat it. The pattern grows over three rounds (3, 4, then 5 flashes) against a 20-second timer.</p>
-          <a class="btn primary" href="https://aser505.github.io/follow-pattern/" target="_blank" rel="noopener">Play This Stage</a>
+          <a class="btn primary" href="https://aser-q.github.io/follow-pattern/" target="_blank" rel="noopener">Play This Stage</a>
         </div>
         <div class="game">
           <div class="thumb"><img src="images/game-neural-link.png" alt="Stage 4: Neural Link screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
           <h4>Stage 4: Neural Link</h4>
           <p>A wiring puzzle against a 60-second timer. Drag the line pieces onto the grid to build a path from the power source to the target.</p>
-          <a class="btn primary" href="https://aser505.github.io/neural-link/" target="_blank" rel="noopener">Play This Stage</a>
+          <a class="btn primary" href="https://aser-q.github.io/neural-link/" target="_blank" rel="noopener">Play This Stage</a>
         </div>
       </div>
     </article>
@@ -333,7 +351,7 @@ body,header{transition:background-color .3s,color .3s,border-color .3s}
       <!-- Contact links: edit here -->
       <a class="btn primary" href="mailto:aserqaht@gmail.com">Email</a>
       <a class="btn ghost" href="https://linkedin.com/in/aserqht" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/aser505" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://github.com/aser-q" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </section>
@@ -341,6 +359,8 @@ body,header{transition:background-color .3s,color .3s,border-color .3s}
 </main>
 
 <footer>© 2026 Aser Alqahtani. All rights reserved.</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project poster"><img alt=""></div>
 
 <script>
 const root = document.documentElement;
@@ -419,6 +439,20 @@ if ('IntersectionObserver' in window) {
   }), { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('main section[id]').forEach(sec => io.observe(sec));
 }
+
+/* ===== Project poster: English / Arabic version + click to enlarge ===== */
+const posterFig = $('poster'), posterImg = $('poster-img'), lightbox = $('lightbox');
+posterImg.addEventListener('load', () => { posterFig.hidden = false; });
+posterImg.addEventListener('error', () => { posterFig.hidden = true; });
+if (posterImg.complete && posterImg.naturalWidth) posterFig.hidden = false;
+function setPoster(l) {
+  posterFig.hidden = true;                       // hidden until the right file has loaded
+  posterImg.alt = l === 'ar' ? 'ملصق مشروع Easy Support & Monitoring' : 'Easy Support & Monitoring project poster';
+  posterImg.src = l === 'ar' ? 'images/easy-support-ar.jpg' : 'images/easy-support-en.jpg';
+}
+$('poster-btn').addEventListener('click', () => { lightbox.querySelector('img').src = posterImg.src; lightbox.classList.add('open'); });
+lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
 
 /* ===== Language switch (English / Arabic) =====
    To change an Arabic sentence, edit its value in the AR table below.
@@ -500,6 +534,7 @@ function setLang(l) {
   root.lang = l;
   root.dir = l === 'ar' ? 'rtl' : 'ltr';
   langBtn.textContent = l === 'ar' ? 'English' : 'العربية';
+  setPoster(l);
   const cv = $('cv-link'); cv.href = l === 'ar' ? cv.dataset.hrefAr : cv.dataset.hrefEn;   // Arabic CV in Arabic mode
   store.set('lang', l);
 }
