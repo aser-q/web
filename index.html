@@ -121,10 +121,11 @@ footer{border-top:1px solid var(--line);padding:1.75rem 0;text-align:center;font
 
 /* ===== PROJECT POSTER + LIGHTBOX ===== */
 .project-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
-.project-grid:has(.poster:not([hidden])){grid-template-columns:1fr minmax(240px,320px);align-items:start}
+.project-grid:has(.poster:not([hidden])){grid-template-columns:1fr minmax(280px,400px);align-items:start}
 .poster{margin:0}
 .poster button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);cursor:zoom-in}
 .poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:.85rem;margin-top:.5rem;text-align:center}
 .lightbox{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:1rem;background:rgba(5,8,14,.9);overflow:auto;cursor:zoom-out}
 .lightbox.open{display:flex}
 .lightbox img{width:min(100%,900px);height:auto;border-radius:8px;margin:auto}
@@ -283,8 +284,8 @@ body,header{transition:background-color .3s,color .3s,border-color .3s}
       <button type="button" data-filter="games" aria-pressed="false">Mini-Games</button>
     </div>
 
-    <!-- PROJECT 1: graduation project. Poster files: images/easy-support-en.jpg (English) and images/easy-support-ar.jpg (Arabic).
-         The poster switches with the site language; click it to enlarge. If a file is missing, the poster is hidden. -->
+    <!-- PROJECT 1: graduation project. Poster files: easy-support-en.jpg (English) and easy-support-ar.jpg (Arabic).
+         Put them next to index.html (or inside an "images" folder: both work). The poster switches with the site language; click it to enlarge. -->
     <article class="project" data-cat="it">
       <div class="project-grid">
         <div class="project-text">
@@ -296,7 +297,8 @@ body,header{transition:background-color .3s,color .3s,border-color .3s}
           </ul>
         </div>
         <figure class="poster" id="poster" hidden>
-          <button type="button" id="poster-btn" aria-label="Enlarge project poster"><img id="poster-img" src="images/easy-support-en.jpg" alt="Easy Support &amp; Monitoring project poster" width="1400" height="1867"></button>
+          <button type="button" id="poster-btn" aria-label="Enlarge project poster"><img id="poster-img" src="easy-support-en.jpg" alt="Easy Support &amp; Monitoring project poster" width="1400" height="1867"></button>
+          <figcaption>Click the poster to enlarge</figcaption>
         </figure>
       </div>
     </article>
@@ -443,13 +445,20 @@ if ('IntersectionObserver' in window) {
 /* ===== Project poster: English / Arabic version + click to enlarge ===== */
 const posterFig = $('poster'), posterImg = $('poster-img'), lightbox = $('lightbox');
 posterImg.addEventListener('load', () => { posterFig.hidden = false; });
-posterImg.addEventListener('error', () => { posterFig.hidden = true; });
-if (posterImg.complete && posterImg.naturalWidth) posterFig.hidden = false;
+// Looks for the poster next to index.html first, then inside an "images" folder.
+let posterLang = 'en', posterTry = 0;
+const posterPaths = l => ['easy-support-' + l + '.jpg', 'images/easy-support-' + l + '.jpg'];
+posterImg.addEventListener('error', () => {
+  const paths = posterPaths(posterLang);
+  if (posterTry < paths.length - 1) { posterTry++; posterImg.src = paths[posterTry]; }
+  else posterFig.hidden = true;                  // no file found: hide the poster
+});
 function setPoster(l) {
-  posterFig.hidden = true;                       // hidden until the right file has loaded
+  posterLang = l; posterTry = 0; posterFig.hidden = true;   // hidden until the right file has loaded
   posterImg.alt = l === 'ar' ? 'ملصق مشروع Easy Support & Monitoring' : 'Easy Support & Monitoring project poster';
-  posterImg.src = l === 'ar' ? 'images/easy-support-ar.jpg' : 'images/easy-support-en.jpg';
+  posterImg.src = posterPaths(l)[0];
 }
+setPoster('en');
 $('poster-btn').addEventListener('click', () => { lightbox.querySelector('img').src = posterImg.src; lightbox.classList.add('open'); });
 lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
@@ -515,7 +524,8 @@ const AR = {
  "Stage 1: Memory Grid": "المرحلة 1: Memory Grid",
  "Stage 2: Guess the Code": "المرحلة 2: Guess the Code",
  "Stage 3: Follow Pattern": "المرحلة 3: Follow Pattern",
- "Stage 4: Neural Link": "المرحلة 4: Neural Link"
+ "Stage 4: Neural Link": "المرحلة 4: Neural Link",
+ "Click the poster to enlarge": "اضغط على الملصق لتكبيره"
 };
 const langBtn = $('lang-btn');
 const textNodes = [];
