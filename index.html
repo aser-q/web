@@ -467,10 +467,10 @@ function initPoster(figId, imgId, btnId, base, alts) {
 const posters = [
   // graduation project: one poster per language (easy-support-en.jpg / easy-support-ar.jpg)
   initPoster('poster', 'poster-img', 'poster-btn', l => 'easy-support-' + l,
-    { en: 'Easy Support & Monitoring project poster', ar: 'ملصق مشروع Easy Support & Monitoring' }),
+    { en: 'Easy Support & Monitoring project poster', ar: 'ملصق مشروع الدعم والمراقبة السهلة' }),
   // game project: the same poster in both languages (easy-hack-game.jpg)
   initPoster('game-poster', 'game-poster-img', 'game-poster-btn', () => 'easy-hack-game',
-    { en: 'Easy Hack Game: Final Edition, the four stages', ar: 'ملصق لعبة Easy Hack Game: Final Edition ومراحلها الأربع' })
+    { en: 'Easy Hack Game: Final Edition, the four stages', ar: 'ملصق لعبة الاختراق السهلة: النسخة النهائية ومراحلها الأربع' })
 ];
 function setPoster(l) { posters.forEach(p => p.set(l)); }
 setPoster('en');
@@ -516,7 +516,7 @@ const AR = {
  "IT Systems": "أنظمة تقنية المعلومات",
  "Mini-Games": "ألعاب مصغّرة",
  "Graduation project": "مشروع التخرج",
- "at Jubail Industrial College (JIC), team of 5 students. Grade: Excellent.": "في كلية الجبيل الصناعية (JIC)، فريق من 5 طلاب. التقدير: امتياز.",
+ "at Jubail Industrial College (JIC), team of 5 students. Grade: Excellent.": "في كلية الجبيل الصناعية، فريق من 5 طلاب. التقدير: امتياز.",
  "An internal web system for IT support and server room monitoring. My part of the project covered Managed Devices, Maintenance Records, and Data Center tracking (server rooms and racks).": "نظام ويب داخلي للدعم الفني ومراقبة غرف الخوادم. شمل دوري في المشروع إدارة الأجهزة وسجلات الصيانة ومتابعة مركز البيانات (غرف الخوادم والرفوف).",
  "Eight squares of a 5x5 grid light up for a moment. Remember where they were, then find all of them before the 7-second timer ends. One wrong square fails the round.": "تضيء ثمانية مربعات من شبكة 5×5 للحظات. احفظ أماكنها ثم اعثر عليها كلها قبل انتهاء المؤقت (7 ثوانٍ). أي مربع خاطئ يعني الخسارة.",
  "Crack a hidden four-digit code in 20 seconds. After each guess, green marks a right digit in the right place, orange a right digit in the wrong place, and no colour a wrong digit.": "اكسر رمزاً سرياً من أربعة أرقام خلال 20 ثانية. بعد كل محاولة: الأخضر رقم صحيح في مكانه، والبرتقالي رقم صحيح في مكان خاطئ، وبدون لون رقم خاطئ.",
@@ -535,11 +535,13 @@ const AR = {
  "Personal project": "مشروع شخصي",
  ", four stages in one game.": "، أربع مراحل في لعبة واحدة.",
  "One hacking game made of four stages played back to back, each with its own countdown timer. Clear a stage to unlock the next one, and retry a stage if you fail. Each stage can also be played on its own.": "لعبة اختراق واحدة من أربع مراحل تُلعب تباعاً، ولكل مرحلة مؤقت تنازلي. أنهِ المرحلة لتفتح التي بعدها، وأعد المحاولة إذا فشلت. ويمكن أيضاً لعب كل مرحلة بشكل منفصل.",
- "Stage 1: Memory Grid": "المرحلة 1: Memory Grid",
- "Stage 2: Guess the Code": "المرحلة 2: Guess the Code",
- "Stage 3: Follow Pattern": "المرحلة 3: Follow Pattern",
- "Stage 4: Neural Link": "المرحلة 4: Neural Link",
- "Click the poster to enlarge": "اضغط على الملصق لتكبيره"
+ "Stage 1: Memory Grid": "المرحلة 1: ذاكرة المربعات",
+ "Stage 2: Guess the Code": "المرحلة 2: خمّن الرمز",
+ "Stage 3: Follow Pattern": "المرحلة 3: اتبع النمط",
+ "Stage 4: Neural Link": "المرحلة 4: الرابط العصبي",
+ "Click the poster to enlarge": "اضغط على الملصق لتكبيره",
+ "Easy Support & Monitoring": "الدعم والمراقبة السهلة",
+ "Easy Hack Game: Final Edition": "لعبة الاختراق السهلة: النسخة النهائية"
 };
 const langBtn = $('lang-btn');
 const textNodes = [];
@@ -559,6 +561,7 @@ function setLang(l) {
   root.dir = l === 'ar' ? 'rtl' : 'ltr';
   langBtn.textContent = l === 'ar' ? 'English' : 'العربية';
   setPoster(l);
+  document.title = l === 'ar' ? 'آسر القحطاني | الدعم الفني وإدارة الأنظمة' : 'Aser Alqahtani | IT Support & System Administration';
   const cv = $('cv-link'); cv.href = l === 'ar' ? cv.dataset.hrefAr : cv.dataset.hrefEn;   // Arabic CV in Arabic mode
   store.set('lang', l);
 }
