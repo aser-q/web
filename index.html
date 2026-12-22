@@ -368,7 +368,7 @@ body,header{transition:background-color .3s,color .3s,border-color .3s}
 
 </main>
 
-<footer>© 2026 Aser Alqahtani. All rights reserved.</footer>
+<footer>© 2026 Aser Alqahtani. All rights reserved.<br><small>This site counts anonymous visits and game plays.</small></footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project poster"><img alt=""></div>
 
@@ -541,7 +541,8 @@ const AR = {
  "Stage 4: Neural Link": "المرحلة 4: الرابط العصبي",
  "Click the poster to enlarge": "اضغط على الملصق لتكبيره",
  "Easy Support & Monitoring": "الدعم والمراقبة السهلة",
- "Easy Hack Game: Final Edition": "لعبة الاختراق السهلة: النسخة النهائية"
+ "Easy Hack Game: Final Edition": "لعبة الاختراق السهلة: النسخة النهائية",
+ "This site counts anonymous visits and game plays.": "يحتسب هذا الموقع الزيارات وبدايات اللعب بشكل مجهول."
 };
 const langBtn = $('lang-btn');
 const textNodes = [];
@@ -581,5 +582,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   });
 }
 </script>
+<!-- anonymous visit counter (see track.js and firebase-config.js) -->
+<script type="module" src="track.js"></script>
 </body>
 </html>

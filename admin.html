@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة المالك</title>
+<style>
+:root{--bg:#0B0F19;--card:#161B26;--line:#262d3d;--text:#fff;--muted:#b4bccb;--accent:#38BDF8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--muted);font:16px/1.7 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;padding:1.25rem}
+.wrap{max-width:1040px;margin:0 auto}
+h1{color:var(--text);font-size:1.5rem;margin-bottom:1rem}
+button,select{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.45rem 1rem;cursor:pointer}
+button.primary{background:var(--accent);color:#06121c;border-color:var(--accent);font-weight:600}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.card b{display:block;color:var(--text);font-size:1.8rem;line-height:1.2}
+h2{color:var(--text);font-size:1.1rem;margin:1.5rem 0 .6rem}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.92rem;min-width:640px}
+th,td{padding:.55rem .8rem;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--text)}
+tr.row{cursor:pointer} tr.row:hover{background:rgba(56,189,248,.07)}
+tr.log td{white-space:normal;background:var(--bg);font-size:.85rem}
+.msg{padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة المالك</h1>
+  <div id="login" class="msg" hidden>
+    <p style="margin-bottom:.8rem">سجّل الدخول بحساب Google الخاص بك لعرض الإحصاءات.</p>
+    <button class="primary" id="signin">تسجيل الدخول بحساب Google</button>
+    <p id="err" style="margin-top:.8rem;color:#fb7185"></p>
+  </div>
+  <div id="app" hidden>
+    <div class="bar">
+      <select id="range"><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يوماً</option><option value="0">كل الفترة</option></select>
+      <button id="refresh">تحديث</button>
+      <button id="signout">تسجيل الخروج</button>
+      <span id="note"></span>
+    </div>
+    <div class="cards">
+      <div class="card"><b id="c-visitors">0</b>زوار مجهولون</div>
+      <div class="card"><b id="c-visits">0</b>زيارات للموقع</div>
+      <div class="card"><b id="c-return">0</b>زوار عادوا أكثر من مرة</div>
+      <div class="card"><b id="c-plays">0</b>مرات بدء اللعب</div>
+    </div>
+    <h2>اللعب حسب اللعبة</h2>
+    <div class="scroll"><table><thead><tr><th>اللعبة</th><th>مرات اللعب</th><th>لاعبون مختلفون</th></tr></thead><tbody id="games"></tbody></table></div>
+    <h2>الزوار (اضغط على الزائر لعرض سجله)</h2>
+    <div class="scroll"><table><thead><tr><th>الزائر</th><th>الجهاز</th><th>أول دخول</th><th>آخر دخول</th><th>زيارات الموقع</th><th>مرات اللعب</th><th>الألعاب</th></tr></thead><tbody id="visitors"></tbody></table></div>
+  </div>
+</div>
+
+<script type="module">
+import { firebaseConfig } from './firebase-config.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, collection, query, orderBy, limit, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const $ = id => document.getElementById(id);
+const GAMES = { 'easy-hack-game': 'اللعبة الشاملة', 'memory-grid': 'ذاكرة المربعات', 'guess-the-code': 'خمّن الرمز', 'follow-pattern': 'اتبع النمط', 'neural-link': 'الرابط العصبي', 'site': 'الموقع' };
+const MAX_EVENTS = 2000;       // each dashboard load reads up to this many records (free plan: 50,000 reads per day)
+const fmt = d => d.toLocaleString('ar-SA', { numberingSystem: 'latn', dateStyle: 'short', timeStyle: 'short' });
+
+if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
+  $('login').hidden = false; $('signin').hidden = true; $('err').textContent = 'أكمل ملف firebase-config.js أولاً.';
+} else {
+  const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+  $('signin').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => { $('err').textContent = 'تعذر تسجيل الدخول: ' + e.code; });
+  $('signout').onclick = () => signOut(auth);
+  $('refresh').onclick = () => load();
+  $('range').onchange = () => render();
+  let events = [];
+
+  onAuthStateChanged(auth, user => {
+    $('login').hidden = !!user; $('app').hidden = !user;
+    if (user) { try { localStorage.setItem('owner', '1'); } catch (e) {} load(); }   // stops counting your own visits in this browser
+  });
+
+  async function load() {
+    $('note').textContent = 'جارٍ التحميل…';
+    try {
+      const snap = await getDocs(query(collection(db, 'events'), orderBy('ts', 'desc'), limit(MAX_EVENTS)));
+      events = snap.docs.map(d => { const x = d.data(); return { ...x, ts: x.ts.toDate() }; }).reverse();   // oldest first
+      $('note').textContent = events.length >= MAX_EVENTS ? 'تم عرض آخر ' + MAX_EVENTS + ' سجل فقط.' : '';
+      render();
+    } catch (e) { $('note').textContent = 'تعذر التحميل. تأكد من قواعد Firestore وأن حسابك هو المالك. (' + (e.code || e.message) + ')'; }
+  }
+
+  function render() {
+    const days = +$('range').value, from = days ? Date.now() - days * 864e5 : 0;
+    const ev = events.filter(e => e.ts.getTime() >= from);
+    const by = new Map();
+    for (const e of ev) {
+      let v = by.get(e.vid);
+      if (!v) by.set(e.vid, v = { vid: e.vid, first: e.ts, last: e.ts, visits: 0, plays: 0, games: {}, device: e.device, log: [] });
+      v.last = e.ts; v.log.push(e);
+      if (e.type === 'visit' && e.page === 'site') v.visits++;
+      if (e.type === 'play') { v.plays++; v.games[e.page] = (v.games[e.page] || 0) + 1; }
+    }
+    const vs = [...by.values()].sort((a, b) => a.first - b.first);
+    vs.forEach((v, i) => v.n = i + 1);
+    $('c-visitors').textContent = vs.length;
+    $('c-visits').textContent = vs.reduce((s, v) => s + v.visits, 0);
+    $('c-return').textContent = vs.filter(v => v.visits >= 2).length;
+    $('c-plays').textContent = vs.reduce((s, v) => s + v.plays, 0);
+
+    const g = {};
+    vs.forEach(v => Object.entries(v.games).forEach(([k, n]) => { (g[k] = g[k] || { plays: 0, who: 0 }).plays += n; g[k].who++; }));
+    const gb = $('games'); gb.replaceChildren();
+    Object.entries(g).sort((a, b) => b[1].plays - a[1].plays).forEach(([k, x]) => gb.append(row([GAMES[k] || k, x.plays, x.who])));
+    if (!gb.children.length) gb.append(row(['لا يوجد لعب بعد', '', '']));
+
+    const tb = $('visitors'); tb.replaceChildren();
+    vs.slice().reverse().forEach(v => {
+      const tr = row(['زائر مجهول #' + v.n, v.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays,
+        Object.entries(v.games).map(([k, n]) => (GAMES[k] || k) + ' ×' + n).join('، ') || '—']);
+      tr.className = 'row';
+      const lg = document.createElement('tr'); lg.className = 'log'; lg.hidden = true;
+      const td = document.createElement('td'); td.colSpan = 7;
+      td.textContent = v.log.slice(-30).reverse().map(e => fmt(e.ts) + ' — ' + (e.type === 'visit' ? 'دخل ' : 'بدأ اللعب في ') + (GAMES[e.page] || e.page)).join('\n');
+      td.style.whiteSpace = 'pre-line'; lg.append(td);
+      tr.onclick = () => { lg.hidden = !lg.hidden; };
+      tb.append(tr, lg);
+    });
+    if (!vs.length) tb.append(row(['لا توجد زيارات بعد', '', '', '', '', '', '']));
+  }
+  function row(cells) { const tr = document.createElement('tr'); cells.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.append(td); }); return tr; }
+}
+</script>
+</body>
+</html>
