@@ -1,8 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'aserqaht@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // anonymous visit / play events: anyone can ADD one, only the owner can read, nobody can change or delete
     match /events/{id} {
-      // anyone can ADD an anonymous event, but cannot read, change or delete anything
       allow create: if request.resource.data.keys().hasOnly(['vid','type','page','device','lang','ts'])
         && request.resource.data.vid is string && request.resource.data.vid.size() <= 64
         && request.resource.data.type in ['visit','play']
@@ -10,11 +17,18 @@ service cloud.firestore {
         && request.resource.data.device in ['mobile','desktop']
         && request.resource.data.lang is string && request.resource.data.lang.size() <= 10
         && request.resource.data.ts == request.time;
-      // only the owner (signed in with Google, verified email) can read
-      allow read: if request.auth != null
-        && request.auth.token.email == 'aserqaht@gmail.com'
-        && request.auth.token.email_verified == true;
+      allow read: if isOwner();
       allow update, delete: if false;
+    }
+
+    // names, colours and archive marks that the owner gives to devices
+    match /visitorMeta/{vid} {
+      allow read, write: if isOwner();
+    }
+
+    // owner settings (the list of "clear log" times)
+    match /settings/{docId} {
+      allow read, write: if isOwner();
     }
   }
 }
