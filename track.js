@@ -1,7 +1,5 @@
 import { firebaseConfig } from './firebase-config.js';
 
-const ALERT_URL = 'https://aser-alerts.aserqaht.workers.dev';
-
 (async () => {
   try {
     if (!firebaseConfig || String(firebaseConfig.apiKey).startsWith('PASTE')) return;
@@ -20,23 +18,6 @@ const ALERT_URL = 'https://aser-alerts.aserqaht.workers.dev';
     }
     const device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
     const lang = (document.documentElement.lang || 'en').slice(0, 10);
-
-    let leftSent = false;
-    const notify = kind => {
-      if (!ALERT_URL) return;
-      const pname = get('pname') || '';
-      const payload = JSON.stringify({ kind, page, device, vid, name: pname });
-      if (kind === 'leave' && navigator.sendBeacon) {
-        navigator.sendBeacon(ALERT_URL, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
-      } else {
-        fetch(ALERT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: payload,
-          keepalive: true
-        }).catch(() => {});
-      }
-    };
 
     const [{ initializeApp }, { getFirestore, collection, addDoc, serverTimestamp }] = await Promise.all([
       import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
@@ -65,27 +46,18 @@ const ALERT_URL = 'https://aser-alerts.aserqaht.workers.dev';
 
     let seen = false;
     try { seen = !!sessionStorage.getItem('seen:' + page); sessionStorage.setItem('seen:' + page, '1'); } catch (e) {}
-    if (!seen) {
-      send('visit');
-      notify('visit');
-    }
+    if (!seen) send('visit');
 
     if (page !== 'site') {
       const startSel = page === 'easy-hack-game' ? '#s1-btn' : '#s1-btn,#s3-btn,#s4-btn';
       let typed = false;
       document.addEventListener('click', e => {
-        if (e.target.closest(startSel)) { send('play'); notify('play'); }
-        else if (page === 'guess-the-code' && !typed && e.target.closest('.num-btn')) { typed = true; send('play'); notify('play'); }
+        if (e.target.closest(startSel)) send('play');
+        else if (page === 'guess-the-code' && !typed && e.target.closest('.num-btn')) { typed = true; send('play'); }
       });
       document.addEventListener('keydown', e => {
-        if (page === 'guess-the-code' && !typed && /^[0-9]$/.test(e.key)) { typed = true; send('play'); notify('play'); }
+        if (page === 'guess-the-code' && !typed && /^[0-9]$/.test(e.key)) { typed = true; send('play'); }
       });
     }
-
-    window.addEventListener('pagehide', () => {
-      if (leftSent) return;
-      leftSent = true;
-      notify('leave');
-    });
   } catch (e) {}
 })();
