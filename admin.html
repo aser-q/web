@@ -8,7 +8,15 @@
 <style>
 :root{--bg:#0B0F19;--card:#161B26;--line:#262d3d;--text:#fff;--muted:#b4bccb;--accent:#38BDF8;--danger:#fb7185}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--muted);font:15.5px/1.7 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;padding:1.25rem}
+body{
+  background:
+    radial-gradient(820px 420px at 50% -8%, rgba(56,189,248,.14), transparent 65%),
+    var(--bg);
+  color:var(--muted);
+  font:15.5px/1.7 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;
+  min-height:100dvh;
+  padding:1.25rem;
+}
 .wrap{max-width:1140px;margin:0 auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
 h1{color:var(--text);font-size:1.45rem}
@@ -35,12 +43,38 @@ tr.row td:first-child{border-inline-start:4px solid var(--c,transparent)}
 tr.me-top td:first-child{color:var(--accent);font-weight:700}
 tr.log td{white-space:pre-line;background:var(--bg);font-size:.84rem}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:.4rem;background:var(--c,transparent)}
-.msg{padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .note{margin-bottom:1rem;color:#fbbf24}
 .actions{display:flex;gap:.35rem}
 .stages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-bottom:1rem}
 .st-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.65rem .8rem;font-size:.88rem}
 .st-box b{color:var(--accent);display:block}
+
+/* Formal Login Gate */
+.auth-wrap{min-height:calc(100dvh - 3.5rem);display:grid;place-items:center}
+.auth-card{
+  width:min(100%,440px);
+  background:var(--card);
+  border:1px solid rgba(56,189,248,.28);
+  border-radius:16px;
+  padding:2rem 1.6rem;
+  text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(56,189,248,.08) inset;
+}
+.auth-badge{
+  width:52px;height:52px;margin:0 auto 1rem;border-radius:14px;
+  display:grid;place-items:center;font-weight:800;font-size:1.1rem;
+  color:var(--accent);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);
+}
+.auth-card h2{margin:0 0 .45rem;font-size:1.35rem;justify-content:center}
+.auth-card p{font-size:.92rem;color:var(--muted);margin-bottom:1.35rem}
+.auth-card button.primary{width:100%;padding:.72rem 1.1rem;border-radius:10px}
+.auth-err{margin-top:.9rem;color:var(--danger);font-size:.88rem;min-height:1.4em}
+.denied-box{
+  margin-top:1rem;padding:.9rem 1rem;border-radius:10px;
+  background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.4);
+  color:#fecdd3;font-size:.88rem;
+}
+
 dialog{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:1.2rem;width:min(92vw,420px)}
 dialog::backdrop{background:rgba(5,8,14,.72)}
 dialog label{display:block;color:var(--text);margin:.75rem 0 .3rem}
@@ -52,25 +86,35 @@ dialog input[type=text]{width:100%}
 .dlg-actions{display:flex;gap:.5rem;margin-top:1.1rem;flex-wrap:wrap}
 pre.detail{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.75rem;color:var(--text);font-size:.84rem;white-space:pre-wrap;margin-top:.6rem}
 [hidden]{display:none!important}
+@media (max-width:640px){
+  body{padding:.85rem}
+  .tools input[type=text]{width:100%}
+  .auth-card{padding:1.5rem 1.15rem}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div>
-      <h1>لوحة المالك</h1>
-      <div class="sub" id="mode-desc">الموقع الشخصي والألعاب الفردية</div>
+  <div id="login" class="auth-wrap" hidden>
+    <div class="auth-card">
+      <div class="auth-badge">OWNER</div>
+      <h2>بوابة دخول المالك</h2>
+      <p>هذه اللوحة خاصة بالمالك فقط. سجّل الدخول بحساب Google المعتمد للوصول إلى الإحصاءات وإدارة التحدي.</p>
+      <button class="primary" id="signin">تسجيل الدخول بحساب Google</button>
+      <div id="denied" class="denied-box" hidden>تعذر فتح الموقع: هذا الحساب غير مخوّل للوصول إلى لوحة المالك.</div>
+      <p id="err" class="auth-err"></p>
     </div>
-    <button id="export-csv">تصدير CSV</button>
-  </header>
-
-  <div id="login" class="msg" hidden>
-    <p style="margin-bottom:.8rem">سجّل الدخول بحساب Google الخاص بك لعرض الإحصاءات.</p>
-    <button class="primary" id="signin">تسجيل الدخول بحساب Google</button>
-    <p id="err" style="margin-top:.8rem;color:var(--danger)"></p>
   </div>
 
   <div id="app" hidden>
+    <header>
+      <div>
+        <h1>لوحة المالك</h1>
+        <div class="sub" id="mode-desc">الموقع الشخصي والألعاب الفردية</div>
+      </div>
+      <button id="export-csv">تصدير CSV</button>
+    </header>
+
     <div class="bar">
       <div class="tabs">
         <button id="tab-site" aria-pressed="true">الموقع الشخصي</button>
@@ -178,6 +222,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, collection, doc, query, orderBy, limit, getDocs, getDoc, setDoc, updateDoc, deleteDoc, deleteField } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
+const OWNER_EMAIL = 'aserqaht@gmail.com';
 const $ = id => document.getElementById(id);
 const GAMES = { 'easy-hack-game': 'اللعبة الشاملة', 'memory-grid': 'ذاكرة المربعات', 'guess-the-code': 'خمّن الرمز', 'follow-pattern': 'اتبع النمط', 'neural-link': 'الرابط العصبي', 'site': 'الموقع' };
 const PALETTE = ['#38BDF8', '#34D399', '#FBBF24', '#FB7185', '#94A3B8'];
@@ -208,29 +253,74 @@ function aggregate(evs) {
 }
 function numbering(events) { const m = new Map(); for (const e of events) if (!m.has(e.vid)) m.set(e.vid, m.size + 1); return m; }
 
+function clearDashboardState() {
+  events = []; runs = []; attempts = []; meta = {}; clears = [];
+  $('games').replaceChildren();
+  $('visitors').replaceChildren();
+  $('runs-body').replaceChildren();
+  $('fails-body').replaceChildren();
+  $('arch-visitors').replaceChildren();
+  $('runs-archive').replaceChildren();
+  note('');
+}
+
+let events = [], runs = [], attempts = [], meta = {}, clears = [], tab = 'site', editing = null, editingRunId = null, pickedColor = '';
+
 if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
   $('login').hidden = false; $('signin').hidden = true; $('err').textContent = 'أكمل ملف firebase-config.js أولاً.';
 } else {
   const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-  let events = [], runs = [], attempts = [], meta = {}, clears = [], tab = 'site', editing = null, editingRunId = null, pickedColor = '';
+  let authorized = false;
 
-  $('signin').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => { $('err').textContent = 'تعذر تسجيل الدخول: ' + e.code; });
-  $('signout').onclick = () => signOut(auth);
-  $('refresh').onclick = () => load();
-  $('range').onchange = () => render();
-  $('search').oninput = () => render();
-  $('filter-named').onchange = () => render();
-  $('tab-site').onclick = () => { tab = 'site'; render(); };
-  $('tab-challenge').onclick = () => { tab = 'challenge'; render(); };
-  $('tab-archive').onclick = () => { tab = 'archive'; render(); };
-  $('export-csv').onclick = () => exportCsv();
+  $('signin').onclick = () => {
+    $('err').textContent = '';
+    $('denied').hidden = true;
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    signInWithPopup(auth, provider).catch(e => {
+      if (e.code !== 'auth/popup-closed-by-user') $('err').textContent = 'تعذر تسجيل الدخول: ' + e.code;
+    });
+  };
+  $('signout').onclick = () => { authorized = false; clearDashboardState(); signOut(auth); };
+  $('refresh').onclick = () => { if (authorized) load(); };
+  $('range').onchange = () => { if (authorized) render(); };
+  $('search').oninput = () => { if (authorized) render(); };
+  $('filter-named').onchange = () => { if (authorized) render(); };
+  $('tab-site').onclick = () => { tab = 'site'; if (authorized) render(); };
+  $('tab-challenge').onclick = () => { tab = 'challenge'; if (authorized) render(); };
+  $('tab-archive').onclick = () => { tab = 'archive'; if (authorized) render(); };
+  $('export-csv').onclick = () => { if (authorized) exportCsv(); };
 
-  onAuthStateChanged(auth, user => {
-    $('login').hidden = !!user; $('app').hidden = !user;
-    if (user) { try { localStorage.setItem('owner', '1'); } catch (e) {} load(); }
+  onAuthStateChanged(auth, async user => {
+    const isOwnerAccount = !!(user && (user.email || '').toLowerCase() === OWNER_EMAIL && user.emailVerified);
+    if (!user) {
+      authorized = false;
+      clearDashboardState();
+      $('app').hidden = true;
+      $('login').hidden = false;
+      return;
+    }
+    if (!isOwnerAccount) {
+      authorized = false;
+      clearDashboardState();
+      $('app').hidden = true;
+      $('login').hidden = false;
+      $('denied').hidden = false;
+      $('err').textContent = `الحساب (${user.email || 'غير معروف'}) ليس له صلاحية فتح هذه الصفحة.`;
+      await signOut(auth).catch(() => {});
+      return;
+    }
+    authorized = true;
+    $('denied').hidden = true;
+    $('err').textContent = '';
+    $('login').hidden = true;
+    $('app').hidden = false;
+    try { localStorage.setItem('owner', '1'); } catch (e) {}
+    load();
   });
 
   async function load() {
+    if (!authorized) return;
     note('جارٍ التحميل…');
     try {
       const snap = await getDocs(query(collection(db, 'events'), orderBy('ts', 'desc'), limit(MAX_EVENTS)));
@@ -343,7 +433,6 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
     $('ch-best').textContent = activeRuns.length ? fmtMs(activeRuns[0].ms) : '—';
     $('ch-rate').textContent = total ? Math.round((activeRuns.length / total) * 100) + '%' : '0%';
 
-    // Stage averages
     const stBox = $('stage-stats'); stBox.replaceChildren();
     for (let i = 0; i < 4; i++) {
       const vals = activeRuns.map(r => r.stages && r.stages[i] && r.stages[i].t).filter(n => typeof n === 'number');
