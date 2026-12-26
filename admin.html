@@ -4,119 +4,147 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0F19">
 <title>لوحة المالك</title>
 <style>
-:root{--bg:#0B0F19;--card:#161B26;--line:#262d3d;--text:#fff;--muted:#b4bccb;--accent:#38BDF8}
+:root{--bg:#0B0F19;--card:#141a26;--card2:#1a2232;--line:#263044;--text:#fff;--muted:#a9b3c6;--accent:#38BDF8;--on:#06121c;--good:#34d399;--bad:#fb7185;color-scheme:dark}
+:root[data-theme=light]{--bg:#F3F6FB;--card:#fff;--card2:#f1f5fb;--line:#dbe2ee;--text:#0f172a;--muted:#55627a;--on:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--muted);font:16px/1.7 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;padding:1.25rem}
-.wrap{max-width:1100px;margin:0 auto}
-h1{color:var(--text);font-size:1.5rem;margin-bottom:1rem}
-button,select,input{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.45rem 1rem}
-button{cursor:pointer}
-button.primary,.tabs button[aria-pressed="true"]{background:var(--accent);color:#06121c;border-color:var(--accent);font-weight:600}
-button.danger{color:#fb7185;border-color:#fb7185;background:transparent}
-button.small{padding:.15rem .6rem;font-size:.82rem}
-.bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+body{background:var(--bg);color:var(--muted);font:15px/1.7 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;min-height:100vh;
+ background-image:radial-gradient(700px 320px at 85% -5%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(520px 280px at 5% 0,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%);background-repeat:no-repeat}
+button,select,input{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.4rem .9rem;transition:border-color .2s,background .2s}
+button{cursor:pointer}button:hover,select:hover,input:hover{border-color:var(--accent)}
+button.pri,.tabs button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+button.dng{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--line));background:transparent}
+button.sm{padding:.1rem .6rem;font-size:.8rem;border-radius:8px}
+.top{position:sticky;top:0;z-index:10;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;padding:.8rem 1.25rem;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:.7rem;align-items:center;margin-inline-end:auto}
+.logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:var(--on);font-weight:800}
+.brand b{display:block;color:var(--text);line-height:1.2}.brand small{font-size:.78rem}
+.live{padding:.2rem .8rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.85rem}
+.live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-inline-end:.4rem;box-shadow:0 0 0 0 var(--good);animation:p 2s infinite}
+.live.off i{background:var(--muted);animation:none}
+@keyframes p{70%{box-shadow:0 0 0 7px transparent}}
+.tools{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.tools label{display:flex;gap:.35rem;align-items:center;font-size:.85rem;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:1.25rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}.row .sp{margin-inline-start:auto}
 .tabs{display:flex;gap:.4rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.5rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
-.card b{display:block;color:var(--text);font-size:1.8rem;line-height:1.2}
-h2{color:var(--text);font-size:1.1rem;margin:1.5rem 0 .6rem}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{width:100%;border-collapse:collapse;background:var(--card);font-size:.92rem;min-width:760px}
-th,td{padding:.55rem .8rem;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--text)}
-tr.row{cursor:pointer} tr.row:hover{background:rgba(56,189,248,.07)}
-tr.row td:first-child{border-inline-start:5px solid var(--c,transparent)}
-tr.log td{white-space:pre-line;background:var(--bg);font-size:.85rem}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:.4rem;background:var(--c,transparent)}
-.msg{padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
-.note{margin-bottom:1rem;color:#fbbf24}
-.actions{display:flex;gap:.4rem}
-dialog{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:1.25rem;width:min(92vw,380px)}
-dialog::backdrop{background:rgba(5,8,14,.7)}
-dialog label{display:block;color:var(--text);margin:.8rem 0 .3rem}
-dialog input[type=text]{width:100%}
-.sw{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.sw button{width:30px;height:30px;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent}
-.sw button[aria-pressed="true"]{border-color:var(--text)}
-.sw input[type=color]{width:38px;height:30px;padding:2px}
-.dlg-actions{display:flex;gap:.5rem;margin-top:1.2rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin-bottom:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;min-width:0}
+.kpi b{display:block;color:var(--text);font-size:2.1rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.85rem}.d{display:inline-block;margin-top:.3rem;font-size:.8rem;padding:.05rem .5rem;border-radius:99px;background:var(--card2)}
+.d.up{color:var(--good)}.d.dn{color:var(--bad)}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:.9rem;margin-bottom:1rem}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+h2{color:var(--text);font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.chart{direction:ltr}.chart svg{width:100%;height:auto;display:block}
+.bar{fill:var(--accent);opacity:.85}.bar:hover{opacity:1}.ln{fill:none;stroke:var(--good);stroke-width:2}.pt{fill:var(--good)}
+.ax{fill:var(--muted);font-size:10px}.gl{stroke:var(--line);stroke-dasharray:3 4}
+.lg{display:flex;gap:1rem;font-size:.8rem;margin-top:.3rem}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:.35rem}
+.split{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--card2);margin:.5rem 0}.split div{height:100%}
+.side>div+div{margin-top:1.1rem}
+.gb{display:flex;align-items:center;gap:.6rem;margin:.35rem 0;font-size:.9rem}.gb span:first-child{width:7.5rem;color:var(--text)}
+.gb .t{flex:1;height:8px;border-radius:99px;background:var(--card2);overflow:hidden}.gb .t i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}.filters input[type=search]{flex:1;min-width:160px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:820px}
+th,td{padding:.55rem .8rem;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--text);background:var(--card2);position:sticky;top:0}
+tr.r{cursor:pointer}tr.r:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+tr.r td:nth-child(2){border-inline-start:5px solid var(--c,transparent)}
+tr.lg2 td{white-space:pre-line;background:var(--card2);font-size:.83rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:.45rem;background:var(--c,var(--line))}.on{background:var(--good)!important}
+.acts{display:flex;gap:.35rem}
+.bulk{position:sticky;bottom:1rem;display:flex;gap:.6rem;align-items:center;justify-content:center;margin-top:.8rem;padding:.6rem 1rem;border-radius:14px;background:var(--card2);border:1px solid var(--accent);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.empty{padding:2rem;text-align:center}
+.login{max-width:380px;margin:18vh auto;text-align:center}.login h1{color:var(--text);margin-bottom:.6rem}
+#toast{position:fixed;bottom:1.2rem;inset-inline-start:50%;transform:translateX(-50%);background:var(--card2);color:var(--text);border:1px solid var(--line);padding:.6rem 1.1rem;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+#toast.show{opacity:1}#toast.err{border-color:var(--bad)}
+dialog{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:16px;padding:1.3rem;width:min(92vw,380px)}dialog::backdrop{background:rgba(5,8,14,.7)}
+dialog label{display:block;color:var(--text);margin:.8rem 0 .3rem}dialog input[type=text]{width:100%}
+.sw{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.sw button{width:30px;height:30px;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent}.sw button[aria-pressed=true]{border-color:var(--text)}.sw input[type=color]{width:38px;height:30px;padding:2px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>لوحة المالك</h1>
-  <div id="login" class="msg" hidden>
-    <p style="margin-bottom:.8rem">سجّل الدخول بحساب Google الخاص بك لعرض الإحصاءات.</p>
-    <button class="primary" id="signin">تسجيل الدخول بحساب Google</button>
-    <p id="err" style="margin-top:.8rem;color:#fb7185"></p>
-  </div>
-
-  <div id="app" hidden>
-    <div class="bar">
-      <div class="tabs">
-        <button id="tab-active" aria-pressed="true">السجل النشط</button>
-        <button id="tab-archived" aria-pressed="false">الأرشيف</button>
-      </div>
-      <select id="range"><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يوماً</option><option value="0">كل الفترة</option></select>
-      <button id="refresh">تحديث</button>
-      <button id="clear" class="danger">مسح السجل (ينتقل للأرشيف)</button>
-      <button id="undo" hidden>إلغاء آخر مسح</button>
-      <button id="signout">تسجيل الخروج</button>
-    </div>
-    <p id="note" class="note" hidden></p>
-    <p id="archive-note" class="note" hidden style="color:var(--muted)">أنت تشاهد الأرشيف: سجلات قبل آخر مسح أو أرشفة. لا يُحذف منها شيء.</p>
-
-    <div class="cards">
-      <div class="card"><b id="c-visitors">0</b>زوار مجهولون</div>
-      <div class="card"><b id="c-visits">0</b>زيارات للموقع</div>
-      <div class="card"><b id="c-return">0</b>زوار عادوا أكثر من مرة</div>
-      <div class="card"><b id="c-plays">0</b>مرات بدء اللعب</div>
-    </div>
-
-    <h2>اللعب حسب اللعبة</h2>
-    <div class="scroll"><table><thead><tr><th>اللعبة</th><th>مرات اللعب</th><th>لاعبون مختلفون</th></tr></thead><tbody id="games"></tbody></table></div>
-
-    <h2>الزوار (اضغط على الزائر لعرض سجله)</h2>
-    <div class="scroll"><table><thead><tr><th>الزائر</th><th>الجهاز</th><th>أول دخول</th><th>آخر دخول</th><th>زيارات الموقع</th><th>مرات اللعب</th><th>الألعاب</th><th>إجراءات</th></tr></thead><tbody id="visitors"></tbody></table></div>
-  </div>
+<div id="login" class="login card" hidden>
+  <h1>لوحة المالك</h1><p style="margin-bottom:1rem">سجّل الدخول بحساب Google الخاص بك.</p>
+  <button class="pri" id="signin">تسجيل الدخول بحساب Google</button><p id="err" style="margin-top:.8rem;color:var(--bad)"></p>
 </div>
 
-<dialog id="dlg">
-  <b style="color:var(--text)" id="dlg-title">تسمية الجهاز</b>
-  <label for="f-name">الاسم</label>
-  <input type="text" id="f-name" maxlength="40" placeholder="مثال: جوال أحمد">
-  <label>اللون</label>
-  <div class="sw" id="f-colors"></div>
-  <div class="dlg-actions">
-    <button class="primary" id="f-save">حفظ</button>
-    <button id="f-cancel">إلغاء</button>
+<div id="app" hidden>
+<header class="top">
+  <div class="brand"><div class="logo">A</div><div><b>لوحة المالك</b><small id="upd">—</small></div></div>
+  <span class="live off" id="live"><i></i><span id="live-t">متصل الآن: 0</span></span>
+  <div class="tools">
+    <select id="range"><option value="today">اليوم</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يوماً</option><option value="all">كل الفترة</option></select>
+    <label><input type="checkbox" id="auto"> تحديث تلقائي</label>
+    <button id="refresh" title="تحديث كامل">↻ تحديث</button>
+    <button id="theme" title="فاتح / داكن">◐</button>
+    <button id="signout">خروج</button>
   </div>
+</header>
+<main>
+  <p id="note" class="card" hidden style="margin-bottom:1rem;color:#fbbf24"></p>
+  <div class="row">
+    <div class="tabs"><button id="tab-active" aria-pressed="true">السجل النشط</button><button id="tab-archived" aria-pressed="false">الأرشيف</button></div>
+    <span id="arc-note" hidden>سجلات قبل آخر مسح أو أرشفة، لا يُحذف منها شيء.</span>
+    <div class="row sp" style="margin:0"><button id="export">⬇ تصدير CSV</button><button id="undo" hidden>إلغاء آخر مسح</button><button id="clear" class="dng">مسح السجل (للأرشيف)</button></div>
+  </div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <div class="card"><h2>الزيارات واللعب عبر الوقت</h2><div class="chart" id="chart"></div>
+      <div class="lg"><span><i style="background:var(--accent)"></i>زيارات الموقع</span><span><i style="background:var(--good)"></i>مرات اللعب</span></div></div>
+    <div class="card side">
+      <div><h2>الأجهزة</h2><div id="dev"></div></div>
+      <div><h2>أوقات الذروة</h2><div class="chart" id="hours"></div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem"><h2>اللعب حسب اللعبة</h2><div id="games"></div></div>
+
+  <div class="card">
+    <h2>الزوار <small id="cnt" style="font-weight:400"></small></h2>
+    <div class="filters">
+      <input type="search" id="q" placeholder="ابحث بالاسم أو الرقم…">
+      <select id="f-dev"><option value="">كل الأجهزة</option><option value="mobile">جوال</option><option value="desktop">كمبيوتر</option></select>
+      <select id="f-mode"><option value="">كل الزوار</option><option value="ret">عادوا أكثر من مرة</option><option value="played">لعبوا</option><option value="named">أسميتهم</option></select>
+      <select id="sort"><option value="last">الأحدث دخولاً</option><option value="first">الأقدم</option><option value="visits">الأكثر زيارة</option><option value="plays">الأكثر لعباً</option></select>
+    </div>
+    <div class="scroll"><table><thead><tr><th><input type="checkbox" id="all" aria-label="تحديد الكل"></th><th>الزائر</th><th>الجهاز</th><th>أول دخول</th><th>آخر دخول</th><th>زيارات</th><th>لعب</th><th>الألعاب</th><th>إجراءات</th></tr></thead><tbody id="visitors"></tbody></table></div>
+    <div class="bulk" id="bulk" hidden><b id="bulk-n"></b><button class="dng" id="b-arc">أرشفة المحدد</button><button id="b-res">استرجاع المحدد</button><button id="b-no">إلغاء التحديد</button></div>
+  </div>
+</main>
+</div>
+<div id="toast"></div>
+
+<dialog id="dlg">
+  <b style="color:var(--text)">تسمية الجهاز</b>
+  <label for="f-name">الاسم</label><input type="text" id="f-name" maxlength="40" placeholder="مثال: جوال أحمد">
+  <label>اللون</label><div class="sw" id="f-colors"></div>
+  <div class="row" style="margin:1.1rem 0 0"><button class="pri" id="f-save">حفظ</button><button id="f-cancel">إلغاء</button></div>
 </dialog>
 
 <script type="module">
 import { firebaseConfig } from './firebase-config.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, doc, query, orderBy, limit, getDocs, getDoc, setDoc, deleteField } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, doc, query, orderBy, limit, where, Timestamp, getDocs, getDoc, setDoc, deleteField, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const $ = id => document.getElementById(id);
-const GAMES = { 'easy-hack-game': 'اللعبة الشاملة', 'memory-grid': 'ذاكرة المربعات', 'guess-the-code': 'خمّن الرمز', 'follow-pattern': 'اتبع النمط', 'neural-link': 'الرابط العصبي', 'site': 'الموقع' };
+const GAMES = { 'easy-hack-game': 'اللعبة الشاملة', 'memory-grid': 'ذاكرة المربعات', 'guess-the-code': 'خمّن الرمز', 'follow-pattern': 'اتبع النمط', 'neural-link': 'الرابط العصبي', site: 'الموقع' };
 const PALETTE = ['#38BDF8', '#34D399', '#FBBF24', '#FB923C', '#FB7185', '#A78BFA', '#F472B6', '#94A3B8'];
-const MAX_EVENTS = 2000;       // each dashboard load reads up to this many records (free plan: 50,000 reads per day)
+const MAX_EVENTS = 2000, MAX_KEEP = 6000, ONLINE_MS = 5 * 60000, DAY = 864e5;
 const fmt = d => d.toLocaleString('ar-SA', { numberingSystem: 'latn', dateStyle: 'short', timeStyle: 'short' });
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const h = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } c.flat().forEach(x => e.append(x instanceof Node ? x : document.createTextNode(x ?? ''))); return e; };
 
 // PURE-START
-// Splits events into "active" and "archived". Archive cut-off for a visitor = the latest of the global clear time and that visitor's own archive time.
 function splitEvents(events, meta, clears) {
-  const g = clears.length ? clears[clears.length - 1] : 0;
-  const active = [], archived = [];
-  for (const e of events) {
-    const cut = Math.max(g, (meta[e.vid] && meta[e.vid].archivedAt) || 0);
-    (e.ts.getTime() > cut ? active : archived).push(e);
-  }
+  const g = clears.length ? clears[clears.length - 1] : 0, active = [], archived = [];
+  for (const e of events) { const cut = Math.max(g, (meta[e.vid] && meta[e.vid].archivedAt) || 0); (e.ts.getTime() > cut ? active : archived).push(e); }
   return { active, archived };
 }
 function aggregate(evs) {
@@ -131,147 +159,202 @@ function aggregate(evs) {
   return [...by.values()];
 }
 function numbering(events) { const m = new Map(); for (const e of events) if (!m.has(e.vid)) m.set(e.vid, m.size + 1); return m; }
+function stats(evs) { const vs = aggregate(evs); return { visitors: vs.length, visits: vs.reduce((s, v) => s + v.visits, 0), ret: vs.filter(v => v.visits >= 2).length, plays: vs.reduce((s, v) => s + v.plays, 0) }; }
+function inRange(evs, a, b) { return evs.filter(e => { const t = e.ts.getTime(); return t >= a && t < b; }); }
+function periodOf(range, now, firstTs) {
+  const sod = new Date(now); sod.setHours(0, 0, 0, 0); const s = sod.getTime();
+  if (range === 'today') return { from: s, to: now + 1, pfrom: s - DAY, pto: s, hourly: true };
+  if (range === 'all') return { from: 0, to: now + 1, pfrom: null, pto: null, hourly: false, first: firstTs };
+  const d = +range * DAY; return { from: now - d, to: now + 1, pfrom: now - 2 * d, pto: now - d, hourly: false };
+}
+function series(evs, p, now) {
+  const keys = [], idx = {}, key = t => { const d = new Date(t); return p.hourly ? d.getHours() : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  if (p.hourly) for (let i = 0; i <= new Date(now).getHours(); i++) { idx[i] = keys.length; keys.push({ k: i, l: i + ':00', a: 0, b: 0 }); }
+  else { const start = Math.max(p.from || 0, p.first || now - 29 * DAY, now - 59 * DAY); const d0 = new Date(start); d0.setHours(0, 0, 0, 0);
+    for (let t = d0.getTime(); t <= now; t += DAY) { const k = key(t); if (!(k in idx)) { idx[k] = keys.length; const dd = new Date(t); keys.push({ k, l: (dd.getMonth() + 1) + '/' + dd.getDate(), a: 0, b: 0 }); } } }
+  for (const e of evs) { const i = idx[key(e.ts.getTime())]; if (i === undefined) continue; if (e.type === 'visit' && e.page === 'site') keys[i].a++; else if (e.type === 'play') keys[i].b++; }
+  return keys;
+}
 // PURE-END
+
+const delta = (c, p) => p === null ? null : p === 0 ? (c > 0 ? { t: 'جديد', c: 'up' } : null) : (() => { const x = Math.round((c - p) / p * 100); return { t: (x >= 0 ? '▲ ' : '▼ ') + Math.abs(x) + '%', c: x >= 0 ? 'up' : 'dn' }; })();
+function lineChart(s) {
+  const W = 640, H = 200, L = 30, R = 8, T = 10, B = 22, iw = W - L - R, ih = H - T - B, n = s.length || 1;
+  const max = Math.max(1, ...s.map(x => Math.max(x.a, x.b))), y = v => T + ih - v / max * ih, bw = iw / n;
+  let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="رسم الزيارات">`;
+  [0, .5, 1].forEach(f => { const v = Math.round(max * f); o += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 5}" y="${y(v) + 3}" text-anchor="end">${v}</text>`; });
+  s.forEach((x, i) => { const bx = L + i * bw + bw * .2; o += `<rect class="bar" x="${bx}" y="${y(x.a)}" width="${bw * .6}" height="${ih - (y(x.a) - T)}" rx="3"><title>${x.l}: ${x.a} زيارة، ${x.b} لعب</title></rect>`; });
+  const pts = s.map((x, i) => `${L + i * bw + bw / 2},${y(x.b)}`);
+  if (s.length) o += `<polyline class="ln" points="${pts.join(' ')}"/>` + s.map((x, i) => x.b ? `<circle class="pt" cx="${L + i * bw + bw / 2}" cy="${y(x.b)}" r="3"/>` : '').join('');
+  const step = Math.ceil(n / 8); s.forEach((x, i) => { if (i % step === 0) o += `<text class="ax" x="${L + i * bw + bw / 2}" y="${H - 6}" text-anchor="middle">${x.l}</text>`; });
+  return o + '</svg>';
+}
+function hoursChart(counts) {
+  const W = 300, H = 90, bw = W / 24, max = Math.max(1, ...counts);
+  let o = `<svg viewBox="0 0 ${W} ${H + 14}">`;
+  counts.forEach((c, i) => { const hh = c / max * H; o += `<rect class="bar" x="${i * bw + 1}" y="${H - hh}" width="${bw - 2}" height="${hh}" rx="2"><title>${i}:00 — ${c}</title></rect>`; });
+  [0, 6, 12, 18, 23].forEach(i => { o += `<text class="ax" x="${i * bw + bw / 2}" y="${H + 11}" text-anchor="middle">${i}</text>`; });
+  return o + '</svg>';
+}
 
 if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
   $('login').hidden = false; $('signin').hidden = true; $('err').textContent = 'أكمل ملف firebase-config.js أولاً.';
 } else {
   const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-  let events = [], meta = {}, clears = [], tab = 'active', editing = null, pickedColor = '';
+  let events = [], ids = new Set(), meta = {}, clears = [], tab = 'active', editing = null, picked = '', timer = null, sel = new Set(), shown = [];
+
+  // theme + accent are shared with the site (same browser storage)
+  const acc = store.get('accent'); if (/^#[0-9a-f]{6}$/i.test(acc || '')) document.documentElement.style.setProperty('--accent', acc);
+  const setTheme = t => { document.documentElement.dataset.theme = t; store.set('theme', t); };
+  setTheme(store.get('theme') === 'light' ? 'light' : 'dark');
+  $('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+  $('range').value = store.get('adm-range') || '7';
 
   $('signin').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => { $('err').textContent = 'تعذر تسجيل الدخول: ' + e.code; });
   $('signout').onclick = () => signOut(auth);
   $('refresh').onclick = () => load();
-  $('range').onchange = () => render();
-  $('tab-active').onclick = () => { tab = 'active'; render(); };
-  $('tab-archived').onclick = () => { tab = 'archived'; render(); };
+  $('range').onchange = () => { store.set('adm-range', $('range').value); render(); };
+  ['q', 'f-dev', 'f-mode', 'sort'].forEach(i => $(i).oninput = () => render());
+  $('tab-active').onclick = () => { tab = 'active'; sel.clear(); render(); };
+  $('tab-archived').onclick = () => { tab = 'archived'; sel.clear(); render(); };
+  $('auto').checked = store.get('adm-auto') === '1';
+  $('auto').onchange = () => { store.set('adm-auto', $('auto').checked ? '1' : '0'); autoRefresh(); };
+  document.addEventListener('keydown', e => { if (e.target.matches('input,select,textarea') || e.ctrlKey || e.metaKey) return; if (e.key === 'r') load(); if (e.key === '/') { e.preventDefault(); $('q').focus(); } });
 
   onAuthStateChanged(auth, user => {
     $('login').hidden = !!user; $('app').hidden = !user;
-    if (user) { try { localStorage.setItem('owner', '1'); } catch (e) {} load(); }   // stops counting your own visits in this browser
+    if (user) { store.set('owner', '1'); load(); autoRefresh(); }   // stops counting your own visits in this browser
   });
 
+  function toast(t, bad) { const e = $('toast'); e.textContent = t; e.className = 'show' + (bad ? ' err' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => { e.className = ''; }, 3200); }
+  function note(t) { $('note').textContent = t; $('note').hidden = !t; }
+  const ev2 = (d) => { const x = d.data(); return { ...x, id: d.id, ts: x.ts.toDate() }; };
+
   async function load() {
-    note('جارٍ التحميل…');
+    $('refresh').disabled = true;
     try {
       const snap = await getDocs(query(collection(db, 'events'), orderBy('ts', 'desc'), limit(MAX_EVENTS)));
-      events = snap.docs.map(d => { const x = d.data(); return { ...x, ts: x.ts.toDate() }; }).reverse();   // oldest first
-      let extra = '';
-      meta = {}; clears = [];
+      events = snap.docs.map(ev2).reverse(); ids = new Set(events.map(e => e.id));
+      let extra = ''; meta = {}; clears = [];
       try {
         (await getDocs(collection(db, 'visitorMeta'))).forEach(d => { meta[d.id] = d.data(); });
         const s = await getDoc(doc(db, 'settings', 'owner'));
         if (s.exists() && Array.isArray(s.data().clears)) clears = s.data().clears;
-      } catch (e) { extra = 'تعذر قراءة الأسماء والأرشيف: حدّث قواعد Firestore بآخر نسخة من ملف firestore.rules. '; }
-      note(extra + (events.length >= MAX_EVENTS ? 'تم عرض آخر ' + MAX_EVENTS + ' سجل فقط.' : ''));
+      } catch (e) { extra = 'تعذر قراءة الأسماء والأرشيف: حدّث قواعد Firestore بآخر نسخة من firestore.rules. '; }
+      note(extra + (events.length >= MAX_EVENTS ? 'تم تحميل آخر ' + MAX_EVENTS + ' سجل فقط.' : ''));
       render();
     } catch (e) { note('تعذر التحميل. تأكد من قواعد Firestore وأن حسابك هو المالك. (' + (e.code || e.message) + ')'); }
+    $('refresh').disabled = false;
   }
-  function note(t) { $('note').textContent = t; $('note').hidden = !t; }
+  // light refresh: reads only the NEW events (cheap), used by auto-refresh
+  async function refreshNew() {
+    if (!events.length) return load();
+    try {
+      const snap = await getDocs(query(collection(db, 'events'), where('ts', '>=', Timestamp.fromDate(events[events.length - 1].ts)), orderBy('ts'), limit(500)));
+      let n = 0; snap.forEach(d => { if (!ids.has(d.id)) { events.push(ev2(d)); ids.add(d.id); n++; } });
+      if (n) { events.sort((a, b) => a.ts - b.ts); if (events.length > MAX_KEEP) events = events.slice(-MAX_KEEP); }
+      render();
+    } catch (e) { /* ignore, manual refresh still works */ }
+  }
+  function autoRefresh() { clearInterval(timer); if ($('auto').checked) timer = setInterval(() => { if (!document.hidden) refreshNew(); }, 60000); }
 
   function render() {
-    const { active, archived } = splitEvents(events, meta, clears);
-    const num = numbering(events);
-    const days = +$('range').value, from = days ? Date.now() - days * 864e5 : 0;
-    const ev = (tab === 'active' ? active : archived).filter(e => e.ts.getTime() >= from);
-    const vs = aggregate(ev).sort((a, b) => b.last - a.last);
+    const now = Date.now(), { active, archived } = splitEvents(events, meta, clears), num = numbering(events);
+    const base = tab === 'active' ? active : archived, range = $('range').value;
+    const p = periodOf(range, now, base.length ? base[0].ts.getTime() : now);
+    const cur = inRange(base, p.from, p.to), prev = p.pfrom === null ? null : stats(inRange(base, p.pfrom, p.pto));
+    const st = stats(cur);
 
-    $('tab-active').setAttribute('aria-pressed', tab === 'active');
-    $('tab-archived').setAttribute('aria-pressed', tab === 'archived');
-    $('archive-note').hidden = tab !== 'archived';
-    $('clear').hidden = tab !== 'active';
-    $('undo').hidden = !clears.length || tab !== 'active';
+    $('tab-active').setAttribute('aria-pressed', tab === 'active'); $('tab-archived').setAttribute('aria-pressed', tab === 'archived');
+    $('arc-note').hidden = tab !== 'archived'; $('clear').hidden = tab !== 'active'; $('undo').hidden = !clears.length || tab !== 'active';
+    $('upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-SA', { numberingSystem: 'latn', timeStyle: 'short' });
+    const online = new Set(events.filter(e => now - e.ts.getTime() < ONLINE_MS).map(e => e.vid)).size;
+    $('live').classList.toggle('off', !online); $('live-t').textContent = 'متصل الآن: ' + online;
 
-    $('c-visitors').textContent = vs.length;
-    $('c-visits').textContent = vs.reduce((s, v) => s + v.visits, 0);
-    $('c-return').textContent = vs.filter(v => v.visits >= 2).length;
-    $('c-plays').textContent = vs.reduce((s, v) => s + v.plays, 0);
+    const K = [['زوار مجهولون', st.visitors, prev && prev.visitors], ['زيارات للموقع', st.visits, prev && prev.visits], ['عادوا أكثر من مرة', st.ret, prev && prev.ret], ['مرات بدء اللعب', st.plays, prev && prev.plays]];
+    $('kpis').replaceChildren(...K.map(([l, v, pv]) => { const d = delta(v, pv === null ? null : pv); return h('div', { class: 'card kpi' }, h('b', {}, v), h('span', {}, l), h('br'), d ? h('span', { class: 'd ' + d.c }, d.t + (range === 'today' ? ' عن أمس' : ' عن الفترة السابقة')) : ''); }));
 
-    const g = {};
-    vs.forEach(v => Object.entries(v.games).forEach(([k, n]) => { (g[k] = g[k] || { plays: 0, who: 0 }).plays += n; g[k].who++; }));
-    const gb = $('games'); gb.replaceChildren();
-    Object.entries(g).sort((a, b) => b[1].plays - a[1].plays).forEach(([k, x]) => gb.append(row([GAMES[k] || k, x.plays, x.who])));
-    if (!gb.children.length) gb.append(row(['لا يوجد لعب', '', '']));
+    $('chart').innerHTML = lineChart(series(cur, p, now));
+    const hrs = Array(24).fill(0); cur.forEach(e => hrs[e.ts.getHours()]++); $('hours').innerHTML = hoursChart(hrs);
 
+    const vs = aggregate(cur), mob = vs.filter(v => v.device === 'mobile').length, tot = vs.length || 1;
+    $('dev').replaceChildren(h('div', { class: 'split' }, h('div', { style: `width:${mob / tot * 100}%;background:var(--accent)` }), h('div', { style: `width:${(vs.length - mob) / tot * 100}%;background:var(--good)` })),
+      h('div', { class: 'lg' }, h('span', {}, h('i', { style: 'background:var(--accent)' }), 'جوال ' + Math.round(mob / tot * 100) + '%'), h('span', {}, h('i', { style: 'background:var(--good)' }), 'كمبيوتر ' + Math.round((vs.length - mob) / tot * 100) + '%')));
+
+    const g = {}; vs.forEach(v => Object.entries(v.games).forEach(([k, n]) => { (g[k] = g[k] || { plays: 0, who: 0 }).plays += n; g[k].who++; }));
+    const gm = Math.max(1, ...Object.values(g).map(x => x.plays));
+    $('games').replaceChildren(...(Object.keys(g).length ? Object.entries(g).sort((a, b) => b[1].plays - a[1].plays).map(([k, x]) => h('div', { class: 'gb' }, h('span', {}, GAMES[k] || k), h('span', { class: 't' }, h('i', { style: `width:${x.plays / gm * 100}%` })), h('span', {}, x.plays + ' (' + x.who + ' لاعب)'))) : [h('div', { class: 'empty' }, 'لا يوجد لعب في هذه الفترة')]));
+
+    // visitors table (filters + sort)
+    const q = $('q').value.trim().toLowerCase(), fd = $('f-dev').value, fm = $('f-mode').value, so = $('sort').value;
+    shown = vs.filter(v => { const m = meta[v.vid] || {};
+      if (fd && v.device !== fd) return false; if (fm === 'ret' && v.visits < 2) return false; if (fm === 'played' && !v.plays) return false; if (fm === 'named' && !m.name) return false;
+      return !q || ((m.name || '') + ' #' + num.get(v.vid) + ' ' + v.vid).toLowerCase().includes(q); })
+      .sort((a, b) => so === 'first' ? a.first - b.first : so === 'visits' ? b.visits - a.visits : so === 'plays' ? b.plays - a.plays : b.last - a.last);
+    $('cnt').textContent = '(' + shown.length + ' من ' + vs.length + ')';
     const tb = $('visitors'); tb.replaceChildren();
-    vs.forEach(v => {
-      const m = meta[v.vid] || {};
-      const label = m.name ? m.name + ' (#' + num.get(v.vid) + ')' : 'زائر مجهول #' + num.get(v.vid);
-      const tr = row([label, v.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays,
-        Object.entries(v.games).map(([k, n]) => (GAMES[k] || k) + ' ×' + n).join('، ') || '—', '']);
-      tr.className = 'row';
+    shown.forEach(v => {
+      const m = meta[v.vid] || {}, on = now - v.last.getTime() < ONLINE_MS;
+      const tr = h('tr', { class: 'r' }), cb = h('input', { type: 'checkbox' }); cb.checked = sel.has(v.vid);
+      cb.onclick = e => { e.stopPropagation(); cb.checked ? sel.add(v.vid) : sel.delete(v.vid); bulk(); };
       if (m.color) tr.style.setProperty('--c', m.color);
-      const first = tr.firstChild; first.prepend(Object.assign(document.createElement('span'), { className: 'dot' }));
-      if (m.color) first.firstChild.style.setProperty('--c', m.color);
-
-      const box = document.createElement('div'); box.className = 'actions';
-      box.append(btn('✎ تسمية', () => openEdit(v.vid)));
-      if (tab === 'active') box.append(btn('أرشفة', () => archiveOne(v.vid)));
-      else if (m.archivedAt) box.append(btn('استرجاع', () => restoreOne(v.vid)));
-      tr.lastChild.append(box);
-
-      const lg = document.createElement('tr'); lg.className = 'log'; lg.hidden = true;
-      const td = document.createElement('td'); td.colSpan = 8;
-      td.textContent = v.log.slice(-30).reverse().map(e => fmt(e.ts) + ' — ' + (e.type === 'visit' ? 'دخل ' : 'بدأ اللعب في ') + (GAMES[e.page] || e.page)).join('\n');
-      lg.append(td);
+      const lg = h('tr', { class: 'lg2', hidden: '' }, h('td', { colspan: 9 }, v.log.slice(-30).reverse().map(e => fmt(e.ts) + ' — ' + (e.type === 'visit' ? 'دخل ' : 'بدأ اللعب في ') + (GAMES[e.page] || e.page)).join('\n')));
+      const acts = h('div', { class: 'acts' }, mini('✎ تسمية', () => openEdit(v.vid)), tab === 'active' ? mini('أرشفة', () => archive([v.vid])) : (m.archivedAt ? mini('استرجاع', () => restore([v.vid])) : ''));
+      tr.append(h('td', {}, cb), h('td', {}, h('span', { class: 'dot' + (on ? ' on' : ''), style: m.color ? `background:${m.color}` : '' }), m.name ? m.name + ' (#' + num.get(v.vid) + ')' : 'زائر مجهول #' + num.get(v.vid), on ? ' · الآن' : ''),
+        h('td', {}, v.device === 'mobile' ? 'جوال' : 'كمبيوتر'), h('td', {}, fmt(v.first)), h('td', {}, fmt(v.last)), h('td', {}, v.visits), h('td', {}, v.plays),
+        h('td', {}, Object.entries(v.games).map(([k, n]) => (GAMES[k] || k) + ' ×' + n).join('، ') || '—'), h('td', {}, acts));
       tr.onclick = () => { lg.hidden = !lg.hidden; };
       tb.append(tr, lg);
     });
-    if (!vs.length) tb.append(row([tab === 'active' ? 'لا توجد زيارات في السجل النشط' : 'الأرشيف فارغ', '', '', '', '', '', '', '']));
+    if (!shown.length) tb.append(h('tr', {}, h('td', { colspan: 9, class: 'empty' }, vs.length ? 'لا نتائج تطابق الفلاتر' : tab === 'active' ? 'لا توجد زيارات في هذه الفترة' : 'الأرشيف فارغ')));
+    $('all').checked = shown.length > 0 && shown.every(v => sel.has(v.vid)); bulk();
   }
-  function btn(text, fn) { const b = document.createElement('button'); b.className = 'small'; b.textContent = text; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
-  function row(cells) { const tr = document.createElement('tr'); cells.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.append(td); }); return tr; }
+  const mini = (t, f) => h('button', { class: 'sm', onclick: e => { e.stopPropagation(); f(); } }, t);
+  function bulk() { $('bulk').hidden = !sel.size; $('bulk-n').textContent = sel.size + ' محدد'; $('b-arc').hidden = tab !== 'active'; $('b-res').hidden = tab !== 'archived'; }
+  $('all').onclick = () => { shown.forEach(v => $('all').checked ? sel.add(v.vid) : sel.delete(v.vid)); render(); };
+  $('b-no').onclick = () => { sel.clear(); render(); };
+  $('b-arc').onclick = () => archive([...sel]);
+  $('b-res').onclick = () => restore([...sel].filter(v => meta[v] && meta[v].archivedAt));
 
-  // ---- clear / archive (nothing is deleted: old records stay in the "events" collection and appear in the archive tab) ----
-  async function saveClears() { await setDoc(doc(db, 'settings', 'owner'), { clears }); }
-  $('clear').onclick = async () => {
-    if (!confirm('سيُنقل السجل الحالي كله إلى الأرشيف ويبدأ العدّ من الصفر. لن يُحذف شيء. هل تريد المتابعة؟')) return;
-    clears = [...clears, Date.now()];
-    try { await saveClears(); render(); } catch (e) { clears.pop(); note('تعذر الحفظ: حدّث قواعد Firestore بآخر نسخة من firestore.rules. (' + (e.code || e.message) + ')'); }
-  };
-  $('undo').onclick = async () => {
-    const last = clears[clears.length - 1];
-    clears = clears.slice(0, -1);
-    try { await saveClears(); render(); } catch (e) { clears.push(last); note('تعذر الحفظ. (' + (e.code || e.message) + ')'); }
-  };
-  async function archiveOne(vid) {
-    if (!confirm('نقل سجل هذا الزائر إلى الأرشيف؟')) return;
-    const t = Date.now();
-    try { await setDoc(doc(db, 'visitorMeta', vid), { archivedAt: t }, { merge: true }); meta[vid] = { ...meta[vid], archivedAt: t }; render(); }
-    catch (e) { note('تعذر الحفظ: حدّث قواعد Firestore. (' + (e.code || e.message) + ')'); }
+  // ---- archive (nothing is deleted: records stay in "events" and appear in the archive tab) ----
+  async function writeMeta(vids, patchFn, okMsg) {
+    try {
+      for (let i = 0; i < vids.length; i += 400) { const b = writeBatch(db); vids.slice(i, i + 400).forEach(v => b.set(doc(db, 'visitorMeta', v), patchFn(), { merge: true })); await b.commit(); }
+      toast(okMsg); return true;
+    } catch (e) { toast('تعذر الحفظ: حدّث قواعد Firestore بآخر نسخة من firestore.rules', true); return false; }
   }
-  async function restoreOne(vid) {
-    try { await setDoc(doc(db, 'visitorMeta', vid), { archivedAt: deleteField() }, { merge: true }); const m = { ...meta[vid] }; delete m.archivedAt; meta[vid] = m; render(); }
-    catch (e) { note('تعذر الحفظ. (' + (e.code || e.message) + ')'); }
+  async function archive(vids) {
+    if (!vids.length || !confirm('نقل ' + vids.length + ' زائر إلى الأرشيف؟ لن يُحذف شيء.')) return;
+    const t = Date.now(); if (await writeMeta(vids, () => ({ archivedAt: t }), 'تمت الأرشفة')) { vids.forEach(v => { meta[v] = { ...meta[v], archivedAt: t }; }); sel.clear(); render(); }
   }
+  async function restore(vids) {
+    if (!vids.length) return;
+    if (await writeMeta(vids, () => ({ archivedAt: deleteField() }), 'تم الاسترجاع')) { vids.forEach(v => { const m = { ...meta[v] }; delete m.archivedAt; meta[v] = m; }); sel.clear(); render(); }
+  }
+  async function saveClears(prev) { try { await setDoc(doc(db, 'settings', 'owner'), { clears }); render(); } catch (e) { clears = prev; toast('تعذر الحفظ: حدّث قواعد Firestore', true); } }
+  $('clear').onclick = () => { if (!confirm('سيُنقل السجل الحالي كله إلى الأرشيف ويبدأ العدّ من الصفر. لن يُحذف شيء. متابعة؟')) return; const prev = clears; clears = [...clears, Date.now()]; saveClears(prev); };
+  $('undo').onclick = () => { const prev = clears; clears = clears.slice(0, -1); saveClears(prev); };
 
-  // ---- name + colour for a device ----
-  const colorBox = $('f-colors');
+  // ---- CSV export of the visitors currently shown ----
+  $('export').onclick = () => {
+    const num = numbering(events), q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+    const rows = [['رقم', 'الاسم', 'الجهاز', 'أول دخول', 'آخر دخول', 'زيارات', 'لعب', 'الألعاب']].concat(shown.map(v => [num.get(v.vid), (meta[v.vid] || {}).name || '', v.device === 'mobile' ? 'جوال' : 'كمبيوتر', v.first.toISOString(), v.last.toISOString(), v.visits, v.plays, Object.entries(v.games).map(([k, n]) => (GAMES[k] || k) + ' x' + n).join(' | ')]));
+    const a = h('a', { href: URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' })), download: 'visitors-' + new Date().toISOString().slice(0, 10) + '.csv' });
+    document.body.append(a); a.click(); a.remove(); toast('تم تجهيز ملف CSV');
+  };
+
+  // ---- name + colour ----
   function drawColors() {
-    colorBox.replaceChildren();
-    const none = document.createElement('button'); none.type = 'button'; none.textContent = '✕'; none.style.cssText = '--c:transparent;border-color:var(--line);color:var(--muted)';
-    none.setAttribute('aria-pressed', pickedColor === ''); none.setAttribute('aria-label', 'بدون لون'); none.onclick = () => { pickedColor = ''; drawColors(); };
-    colorBox.append(none);
-    PALETTE.forEach(c => {
-      const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c);
-      b.setAttribute('aria-pressed', pickedColor.toLowerCase() === c.toLowerCase()); b.setAttribute('aria-label', c);
-      b.onclick = () => { pickedColor = c; drawColors(); };
-      colorBox.append(b);
-    });
-    const inp = document.createElement('input'); inp.type = 'color'; inp.value = /^#[0-9a-f]{6}$/i.test(pickedColor) ? pickedColor : '#38bdf8'; inp.setAttribute('aria-label', 'لون مخصص');
-    inp.oninput = () => { pickedColor = inp.value; drawColors(); };
-    colorBox.append(inp);
+    const box = $('f-colors'); box.replaceChildren();
+    const mk = (c, label) => { const b = h('button', { type: 'button', 'aria-label': label, 'aria-pressed': picked.toLowerCase() === c.toLowerCase(), style: `--c:${c || 'transparent'}`, onclick: () => { picked = c; drawColors(); } }, c ? '' : '✕'); return b; };
+    box.append(mk('', 'بدون لون'), ...PALETTE.map(c => mk(c, c)));
+    const inp = h('input', { type: 'color', 'aria-label': 'لون مخصص', value: /^#[0-9a-f]{6}$/i.test(picked) ? picked : '#38bdf8' }); inp.oninput = () => { picked = inp.value; drawColors(); }; box.append(inp);
   }
-  function openEdit(vid) {
-    editing = vid; const m = meta[vid] || {};
-    $('f-name').value = m.name || ''; pickedColor = m.color || ''; drawColors();
-    $('dlg').showModal();
-  }
+  function openEdit(vid) { editing = vid; const m = meta[vid] || {}; $('f-name').value = m.name || ''; picked = m.color || ''; drawColors(); $('dlg').showModal(); }
   $('f-cancel').onclick = () => $('dlg').close();
   $('f-save').onclick = async () => {
-    const name = $('f-name').value.trim().slice(0, 40), color = /^#[0-9a-f]{6}$/i.test(pickedColor) ? pickedColor : '';
-    try { await setDoc(doc(db, 'visitorMeta', editing), { name, color }, { merge: true }); meta[editing] = { ...meta[editing], name, color }; $('dlg').close(); render(); }
-    catch (e) { $('dlg').close(); note('تعذر الحفظ: حدّث قواعد Firestore بآخر نسخة من firestore.rules. (' + (e.code || e.message) + ')'); }
+    const name = $('f-name').value.trim().slice(0, 40), color = /^#[0-9a-f]{6}$/i.test(picked) ? picked : '';
+    $('dlg').close(); if (await writeMeta([editing], () => ({ name, color }), 'تم الحفظ')) { meta[editing] = { ...meta[editing], name, color }; render(); }
   };
 }
 </script>
