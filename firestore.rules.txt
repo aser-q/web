@@ -1,0 +1,54 @@
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'aserqaht@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /events/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['vid','type','page','device','lang','ts'])
+        && request.resource.data.vid is string && request.resource.data.vid.size() <= 64
+        && request.resource.data.type in ['visit','play','name']
+        && request.resource.data.page is string && request.resource.data.page.size() <= 40
+        && request.resource.data.device in ['mobile','desktop']
+        && request.resource.data.lang is string && request.resource.data.lang.size() <= 10
+        && request.resource.data.ts == request.time;
+      allow read: if isOwner();
+      allow update, delete: if false;
+    }
+
+    match /runs/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['pid','name','device','os','ms','stages','startAt','endAt','season','archived','ts'])
+        && request.resource.data.pid is string && request.resource.data.pid.size() <= 64
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 20
+        && request.resource.data.device in ['mobile','desktop']
+        && request.resource.data.os is string && request.resource.data.os.size() <= 20
+        && request.resource.data.ms is number && request.resource.data.ms > 0
+        && request.resource.data.stages is list && request.resource.data.stages.size() == 4
+        && request.resource.data.ts == request.time;
+      allow read, update, delete: if isOwner();
+    }
+
+    match /attempts/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['pid','name','device','os','failedStage','stages','season','archived','ts'])
+        && request.resource.data.pid is string && request.resource.data.pid.size() <= 64
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 20
+        && request.resource.data.device in ['mobile','desktop']
+        && request.resource.data.os is string && request.resource.data.os.size() <= 20
+        && request.resource.data.failedStage is number
+        && request.resource.data.stages is list
+        && request.resource.data.ts == request.time;
+      allow read, update, delete: if isOwner();
+    }
+
+    match /visitorMeta/{vid} {
+      allow read, write: if isOwner();
+    }
+
+    match /settings/{docId} {
+      allow read, write: if isOwner();
+    }
+  }
+}
