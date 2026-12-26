@@ -9,22 +9,39 @@
 :root{--bg:#0B0F19;--card:#161B26;--line:#262d3d;--text:#fff;--muted:#b4bccb;--accent:#38BDF8}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--muted);font:16px/1.7 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;padding:1.25rem}
-.wrap{max-width:1040px;margin:0 auto}
+.wrap{max-width:1100px;margin:0 auto}
 h1{color:var(--text);font-size:1.5rem;margin-bottom:1rem}
-button,select{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.45rem 1rem;cursor:pointer}
-button.primary{background:var(--accent);color:#06121c;border-color:var(--accent);font-weight:600}
-.bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem}
+button,select,input{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.45rem 1rem}
+button{cursor:pointer}
+button.primary,.tabs button[aria-pressed="true"]{background:var(--accent);color:#06121c;border-color:var(--accent);font-weight:600}
+button.danger{color:#fb7185;border-color:#fb7185;background:transparent}
+button.small{padding:.15rem .6rem;font-size:.82rem}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.tabs{display:flex;gap:.4rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.5rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
 .card b{display:block;color:var(--text);font-size:1.8rem;line-height:1.2}
 h2{color:var(--text);font-size:1.1rem;margin:1.5rem 0 .6rem}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{width:100%;border-collapse:collapse;background:var(--card);font-size:.92rem;min-width:640px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.92rem;min-width:760px}
 th,td{padding:.55rem .8rem;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--text)}
 tr.row{cursor:pointer} tr.row:hover{background:rgba(56,189,248,.07)}
-tr.log td{white-space:normal;background:var(--bg);font-size:.85rem}
+tr.row td:first-child{border-inline-start:5px solid var(--c,transparent)}
+tr.log td{white-space:pre-line;background:var(--bg);font-size:.85rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:.4rem;background:var(--c,transparent)}
 .msg{padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.note{margin-bottom:1rem;color:#fbbf24}
+.actions{display:flex;gap:.4rem}
+dialog{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:1.25rem;width:min(92vw,380px)}
+dialog::backdrop{background:rgba(5,8,14,.7)}
+dialog label{display:block;color:var(--text);margin:.8rem 0 .3rem}
+dialog input[type=text]{width:100%}
+.sw{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.sw button{width:30px;height:30px;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent}
+.sw button[aria-pressed="true"]{border-color:var(--text)}
+.sw input[type=color]{width:38px;height:30px;padding:2px}
+.dlg-actions{display:flex;gap:.5rem;margin-top:1.2rem}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -36,46 +53,98 @@ tr.log td{white-space:normal;background:var(--bg);font-size:.85rem}
     <button class="primary" id="signin">تسجيل الدخول بحساب Google</button>
     <p id="err" style="margin-top:.8rem;color:#fb7185"></p>
   </div>
+
   <div id="app" hidden>
     <div class="bar">
+      <div class="tabs">
+        <button id="tab-active" aria-pressed="true">السجل النشط</button>
+        <button id="tab-archived" aria-pressed="false">الأرشيف</button>
+      </div>
       <select id="range"><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يوماً</option><option value="0">كل الفترة</option></select>
       <button id="refresh">تحديث</button>
+      <button id="clear" class="danger">مسح السجل (ينتقل للأرشيف)</button>
+      <button id="undo" hidden>إلغاء آخر مسح</button>
       <button id="signout">تسجيل الخروج</button>
-      <span id="note"></span>
     </div>
+    <p id="note" class="note" hidden></p>
+    <p id="archive-note" class="note" hidden style="color:var(--muted)">أنت تشاهد الأرشيف: سجلات قبل آخر مسح أو أرشفة. لا يُحذف منها شيء.</p>
+
     <div class="cards">
       <div class="card"><b id="c-visitors">0</b>زوار مجهولون</div>
       <div class="card"><b id="c-visits">0</b>زيارات للموقع</div>
       <div class="card"><b id="c-return">0</b>زوار عادوا أكثر من مرة</div>
       <div class="card"><b id="c-plays">0</b>مرات بدء اللعب</div>
     </div>
+
     <h2>اللعب حسب اللعبة</h2>
     <div class="scroll"><table><thead><tr><th>اللعبة</th><th>مرات اللعب</th><th>لاعبون مختلفون</th></tr></thead><tbody id="games"></tbody></table></div>
+
     <h2>الزوار (اضغط على الزائر لعرض سجله)</h2>
-    <div class="scroll"><table><thead><tr><th>الزائر</th><th>الجهاز</th><th>أول دخول</th><th>آخر دخول</th><th>زيارات الموقع</th><th>مرات اللعب</th><th>الألعاب</th></tr></thead><tbody id="visitors"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>الزائر</th><th>الجهاز</th><th>أول دخول</th><th>آخر دخول</th><th>زيارات الموقع</th><th>مرات اللعب</th><th>الألعاب</th><th>إجراءات</th></tr></thead><tbody id="visitors"></tbody></table></div>
   </div>
 </div>
+
+<dialog id="dlg">
+  <b style="color:var(--text)" id="dlg-title">تسمية الجهاز</b>
+  <label for="f-name">الاسم</label>
+  <input type="text" id="f-name" maxlength="40" placeholder="مثال: جوال أحمد">
+  <label>اللون</label>
+  <div class="sw" id="f-colors"></div>
+  <div class="dlg-actions">
+    <button class="primary" id="f-save">حفظ</button>
+    <button id="f-cancel">إلغاء</button>
+  </div>
+</dialog>
 
 <script type="module">
 import { firebaseConfig } from './firebase-config.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, query, orderBy, limit, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, doc, query, orderBy, limit, getDocs, getDoc, setDoc, deleteField } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const $ = id => document.getElementById(id);
 const GAMES = { 'easy-hack-game': 'اللعبة الشاملة', 'memory-grid': 'ذاكرة المربعات', 'guess-the-code': 'خمّن الرمز', 'follow-pattern': 'اتبع النمط', 'neural-link': 'الرابط العصبي', 'site': 'الموقع' };
+const PALETTE = ['#38BDF8', '#34D399', '#FBBF24', '#FB923C', '#FB7185', '#A78BFA', '#F472B6', '#94A3B8'];
 const MAX_EVENTS = 2000;       // each dashboard load reads up to this many records (free plan: 50,000 reads per day)
 const fmt = d => d.toLocaleString('ar-SA', { numberingSystem: 'latn', dateStyle: 'short', timeStyle: 'short' });
+
+// PURE-START
+// Splits events into "active" and "archived". Archive cut-off for a visitor = the latest of the global clear time and that visitor's own archive time.
+function splitEvents(events, meta, clears) {
+  const g = clears.length ? clears[clears.length - 1] : 0;
+  const active = [], archived = [];
+  for (const e of events) {
+    const cut = Math.max(g, (meta[e.vid] && meta[e.vid].archivedAt) || 0);
+    (e.ts.getTime() > cut ? active : archived).push(e);
+  }
+  return { active, archived };
+}
+function aggregate(evs) {
+  const by = new Map();
+  for (const e of evs) {
+    let v = by.get(e.vid);
+    if (!v) by.set(e.vid, v = { vid: e.vid, first: e.ts, last: e.ts, visits: 0, plays: 0, games: {}, device: e.device, log: [] });
+    v.last = e.ts; v.log.push(e);
+    if (e.type === 'visit' && e.page === 'site') v.visits++;
+    if (e.type === 'play') { v.plays++; v.games[e.page] = (v.games[e.page] || 0) + 1; }
+  }
+  return [...by.values()];
+}
+function numbering(events) { const m = new Map(); for (const e of events) if (!m.has(e.vid)) m.set(e.vid, m.size + 1); return m; }
+// PURE-END
 
 if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
   $('login').hidden = false; $('signin').hidden = true; $('err').textContent = 'أكمل ملف firebase-config.js أولاً.';
 } else {
   const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+  let events = [], meta = {}, clears = [], tab = 'active', editing = null, pickedColor = '';
+
   $('signin').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => { $('err').textContent = 'تعذر تسجيل الدخول: ' + e.code; });
   $('signout').onclick = () => signOut(auth);
   $('refresh').onclick = () => load();
   $('range').onchange = () => render();
-  let events = [];
+  $('tab-active').onclick = () => { tab = 'active'; render(); };
+  $('tab-archived').onclick = () => { tab = 'archived'; render(); };
 
   onAuthStateChanged(auth, user => {
     $('login').hidden = !!user; $('app').hidden = !user;
@@ -83,28 +152,36 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
   });
 
   async function load() {
-    $('note').textContent = 'جارٍ التحميل…';
+    note('جارٍ التحميل…');
     try {
       const snap = await getDocs(query(collection(db, 'events'), orderBy('ts', 'desc'), limit(MAX_EVENTS)));
       events = snap.docs.map(d => { const x = d.data(); return { ...x, ts: x.ts.toDate() }; }).reverse();   // oldest first
-      $('note').textContent = events.length >= MAX_EVENTS ? 'تم عرض آخر ' + MAX_EVENTS + ' سجل فقط.' : '';
+      let extra = '';
+      meta = {}; clears = [];
+      try {
+        (await getDocs(collection(db, 'visitorMeta'))).forEach(d => { meta[d.id] = d.data(); });
+        const s = await getDoc(doc(db, 'settings', 'owner'));
+        if (s.exists() && Array.isArray(s.data().clears)) clears = s.data().clears;
+      } catch (e) { extra = 'تعذر قراءة الأسماء والأرشيف: حدّث قواعد Firestore بآخر نسخة من ملف firestore.rules. '; }
+      note(extra + (events.length >= MAX_EVENTS ? 'تم عرض آخر ' + MAX_EVENTS + ' سجل فقط.' : ''));
       render();
-    } catch (e) { $('note').textContent = 'تعذر التحميل. تأكد من قواعد Firestore وأن حسابك هو المالك. (' + (e.code || e.message) + ')'; }
+    } catch (e) { note('تعذر التحميل. تأكد من قواعد Firestore وأن حسابك هو المالك. (' + (e.code || e.message) + ')'); }
   }
+  function note(t) { $('note').textContent = t; $('note').hidden = !t; }
 
   function render() {
+    const { active, archived } = splitEvents(events, meta, clears);
+    const num = numbering(events);
     const days = +$('range').value, from = days ? Date.now() - days * 864e5 : 0;
-    const ev = events.filter(e => e.ts.getTime() >= from);
-    const by = new Map();
-    for (const e of ev) {
-      let v = by.get(e.vid);
-      if (!v) by.set(e.vid, v = { vid: e.vid, first: e.ts, last: e.ts, visits: 0, plays: 0, games: {}, device: e.device, log: [] });
-      v.last = e.ts; v.log.push(e);
-      if (e.type === 'visit' && e.page === 'site') v.visits++;
-      if (e.type === 'play') { v.plays++; v.games[e.page] = (v.games[e.page] || 0) + 1; }
-    }
-    const vs = [...by.values()].sort((a, b) => a.first - b.first);
-    vs.forEach((v, i) => v.n = i + 1);
+    const ev = (tab === 'active' ? active : archived).filter(e => e.ts.getTime() >= from);
+    const vs = aggregate(ev).sort((a, b) => b.last - a.last);
+
+    $('tab-active').setAttribute('aria-pressed', tab === 'active');
+    $('tab-archived').setAttribute('aria-pressed', tab === 'archived');
+    $('archive-note').hidden = tab !== 'archived';
+    $('clear').hidden = tab !== 'active';
+    $('undo').hidden = !clears.length || tab !== 'active';
+
     $('c-visitors').textContent = vs.length;
     $('c-visits').textContent = vs.reduce((s, v) => s + v.visits, 0);
     $('c-return').textContent = vs.filter(v => v.visits >= 2).length;
@@ -114,23 +191,88 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
     vs.forEach(v => Object.entries(v.games).forEach(([k, n]) => { (g[k] = g[k] || { plays: 0, who: 0 }).plays += n; g[k].who++; }));
     const gb = $('games'); gb.replaceChildren();
     Object.entries(g).sort((a, b) => b[1].plays - a[1].plays).forEach(([k, x]) => gb.append(row([GAMES[k] || k, x.plays, x.who])));
-    if (!gb.children.length) gb.append(row(['لا يوجد لعب بعد', '', '']));
+    if (!gb.children.length) gb.append(row(['لا يوجد لعب', '', '']));
 
     const tb = $('visitors'); tb.replaceChildren();
-    vs.slice().reverse().forEach(v => {
-      const tr = row(['زائر مجهول #' + v.n, v.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays,
-        Object.entries(v.games).map(([k, n]) => (GAMES[k] || k) + ' ×' + n).join('، ') || '—']);
+    vs.forEach(v => {
+      const m = meta[v.vid] || {};
+      const label = m.name ? m.name + ' (#' + num.get(v.vid) + ')' : 'زائر مجهول #' + num.get(v.vid);
+      const tr = row([label, v.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays,
+        Object.entries(v.games).map(([k, n]) => (GAMES[k] || k) + ' ×' + n).join('، ') || '—', '']);
       tr.className = 'row';
+      if (m.color) tr.style.setProperty('--c', m.color);
+      const first = tr.firstChild; first.prepend(Object.assign(document.createElement('span'), { className: 'dot' }));
+      if (m.color) first.firstChild.style.setProperty('--c', m.color);
+
+      const box = document.createElement('div'); box.className = 'actions';
+      box.append(btn('✎ تسمية', () => openEdit(v.vid)));
+      if (tab === 'active') box.append(btn('أرشفة', () => archiveOne(v.vid)));
+      else if (m.archivedAt) box.append(btn('استرجاع', () => restoreOne(v.vid)));
+      tr.lastChild.append(box);
+
       const lg = document.createElement('tr'); lg.className = 'log'; lg.hidden = true;
-      const td = document.createElement('td'); td.colSpan = 7;
+      const td = document.createElement('td'); td.colSpan = 8;
       td.textContent = v.log.slice(-30).reverse().map(e => fmt(e.ts) + ' — ' + (e.type === 'visit' ? 'دخل ' : 'بدأ اللعب في ') + (GAMES[e.page] || e.page)).join('\n');
-      td.style.whiteSpace = 'pre-line'; lg.append(td);
+      lg.append(td);
       tr.onclick = () => { lg.hidden = !lg.hidden; };
       tb.append(tr, lg);
     });
-    if (!vs.length) tb.append(row(['لا توجد زيارات بعد', '', '', '', '', '', '']));
+    if (!vs.length) tb.append(row([tab === 'active' ? 'لا توجد زيارات في السجل النشط' : 'الأرشيف فارغ', '', '', '', '', '', '', '']));
   }
+  function btn(text, fn) { const b = document.createElement('button'); b.className = 'small'; b.textContent = text; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
   function row(cells) { const tr = document.createElement('tr'); cells.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.append(td); }); return tr; }
+
+  // ---- clear / archive (nothing is deleted: old records stay in the "events" collection and appear in the archive tab) ----
+  async function saveClears() { await setDoc(doc(db, 'settings', 'owner'), { clears }); }
+  $('clear').onclick = async () => {
+    if (!confirm('سيُنقل السجل الحالي كله إلى الأرشيف ويبدأ العدّ من الصفر. لن يُحذف شيء. هل تريد المتابعة؟')) return;
+    clears = [...clears, Date.now()];
+    try { await saveClears(); render(); } catch (e) { clears.pop(); note('تعذر الحفظ: حدّث قواعد Firestore بآخر نسخة من firestore.rules. (' + (e.code || e.message) + ')'); }
+  };
+  $('undo').onclick = async () => {
+    const last = clears[clears.length - 1];
+    clears = clears.slice(0, -1);
+    try { await saveClears(); render(); } catch (e) { clears.push(last); note('تعذر الحفظ. (' + (e.code || e.message) + ')'); }
+  };
+  async function archiveOne(vid) {
+    if (!confirm('نقل سجل هذا الزائر إلى الأرشيف؟')) return;
+    const t = Date.now();
+    try { await setDoc(doc(db, 'visitorMeta', vid), { archivedAt: t }, { merge: true }); meta[vid] = { ...meta[vid], archivedAt: t }; render(); }
+    catch (e) { note('تعذر الحفظ: حدّث قواعد Firestore. (' + (e.code || e.message) + ')'); }
+  }
+  async function restoreOne(vid) {
+    try { await setDoc(doc(db, 'visitorMeta', vid), { archivedAt: deleteField() }, { merge: true }); const m = { ...meta[vid] }; delete m.archivedAt; meta[vid] = m; render(); }
+    catch (e) { note('تعذر الحفظ. (' + (e.code || e.message) + ')'); }
+  }
+
+  // ---- name + colour for a device ----
+  const colorBox = $('f-colors');
+  function drawColors() {
+    colorBox.replaceChildren();
+    const none = document.createElement('button'); none.type = 'button'; none.textContent = '✕'; none.style.cssText = '--c:transparent;border-color:var(--line);color:var(--muted)';
+    none.setAttribute('aria-pressed', pickedColor === ''); none.setAttribute('aria-label', 'بدون لون'); none.onclick = () => { pickedColor = ''; drawColors(); };
+    colorBox.append(none);
+    PALETTE.forEach(c => {
+      const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c);
+      b.setAttribute('aria-pressed', pickedColor.toLowerCase() === c.toLowerCase()); b.setAttribute('aria-label', c);
+      b.onclick = () => { pickedColor = c; drawColors(); };
+      colorBox.append(b);
+    });
+    const inp = document.createElement('input'); inp.type = 'color'; inp.value = /^#[0-9a-f]{6}$/i.test(pickedColor) ? pickedColor : '#38bdf8'; inp.setAttribute('aria-label', 'لون مخصص');
+    inp.oninput = () => { pickedColor = inp.value; drawColors(); };
+    colorBox.append(inp);
+  }
+  function openEdit(vid) {
+    editing = vid; const m = meta[vid] || {};
+    $('f-name').value = m.name || ''; pickedColor = m.color || ''; drawColors();
+    $('dlg').showModal();
+  }
+  $('f-cancel').onclick = () => $('dlg').close();
+  $('f-save').onclick = async () => {
+    const name = $('f-name').value.trim().slice(0, 40), color = /^#[0-9a-f]{6}$/i.test(pickedColor) ? pickedColor : '';
+    try { await setDoc(doc(db, 'visitorMeta', editing), { name, color }, { merge: true }); meta[editing] = { ...meta[editing], name, color }; $('dlg').close(); render(); }
+    catch (e) { $('dlg').close(); note('تعذر الحفظ: حدّث قواعد Firestore بآخر نسخة من firestore.rules. (' + (e.code || e.message) + ')'); }
+  };
 }
 </script>
 </body>
