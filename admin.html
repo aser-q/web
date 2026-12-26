@@ -61,14 +61,14 @@ tr.log td{white-space:pre-line;background:var(--bg);font-size:.84rem}
   box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(56,189,248,.08) inset;
 }
 .auth-badge{
-  width:52px;height:52px;margin:0 auto 1rem;border-radius:14px;
-  display:grid;place-items:center;font-weight:800;font-size:1.1rem;
+  width:56px;height:56px;margin:0 auto 1rem;border-radius:14px;
+  display:grid;place-items:center;font-weight:800;font-size:.95rem;
   color:var(--accent);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);
 }
 .auth-card h2{margin:0 0 .45rem;font-size:1.35rem;justify-content:center}
 .auth-card p{font-size:.92rem;color:var(--muted);margin-bottom:1.35rem}
-.auth-card button.primary{width:100%;padding:.72rem 1.1rem;border-radius:10px}
-.auth-err{margin-top:.9rem;color:var(--danger);font-size:.88rem;min-height:1.4em}
+.auth-card button.primary{width:100%;padding:.75rem 1.1rem;border-radius:10px}
+.auth-err{margin-top:.9rem;color:var(--danger);font-size:.88rem;min-height:1.4em;word-break:break-word}
 .denied-box{
   margin-top:1rem;padding:.9rem 1rem;border-radius:10px;
   background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.4);
@@ -95,12 +95,12 @@ pre.detail{background:var(--bg);border:1px solid var(--line);border-radius:8px;p
 </head>
 <body>
 <div class="wrap">
-  <div id="login" class="auth-wrap" hidden>
+  <div id="login" class="auth-wrap">
     <div class="auth-card">
       <div class="auth-badge">OWNER</div>
       <h2>بوابة دخول المالك</h2>
       <p>هذه اللوحة خاصة بالمالك فقط. سجّل الدخول بحساب Google المعتمد للوصول إلى الإحصاءات وإدارة التحدي.</p>
-      <button class="primary" id="signin">تسجيل الدخول بحساب Google</button>
+      <button type="button" class="primary" id="signin">تسجيل الدخول بحساب Google</button>
       <div id="denied" class="denied-box" hidden>تعذر فتح الموقع: هذا الحساب غير مخوّل للوصول إلى لوحة المالك.</div>
       <p id="err" class="auth-err"></p>
     </div>
@@ -112,14 +112,14 @@ pre.detail{background:var(--bg);border:1px solid var(--line);border-radius:8px;p
         <h1>لوحة المالك</h1>
         <div class="sub" id="mode-desc">الموقع الشخصي والألعاب الفردية</div>
       </div>
-      <button id="export-csv">تصدير CSV</button>
+      <button type="button" id="export-csv">تصدير CSV</button>
     </header>
 
     <div class="bar">
       <div class="tabs">
-        <button id="tab-site" aria-pressed="true">الموقع الشخصي</button>
-        <button id="tab-challenge" aria-pressed="false">اللعبة الشاملة</button>
-        <button id="tab-archive" aria-pressed="false">الأرشيف</button>
+        <button type="button" id="tab-site" aria-pressed="true">الموقع الشخصي</button>
+        <button type="button" id="tab-challenge" aria-pressed="false">اللعبة الشاملة</button>
+        <button type="button" id="tab-archive" aria-pressed="false">الأرشيف</button>
       </div>
       <div class="tools">
         <input type="text" id="search" placeholder="بحث بالاسم أو الجهاز..." style="width:190px">
@@ -132,11 +132,11 @@ pre.detail{background:var(--bg);border:1px solid var(--line);border-radius:8px;p
           <option value="30">آخر 30 يوماً</option>
           <option value="0">كل الفترة</option>
         </select>
-        <button id="refresh">تحديث</button>
-        <button id="clear" class="danger">أرشفة سجل الموقع</button>
-        <button id="undo" hidden>تراجع</button>
-        <button id="season-archive" class="danger" hidden>أرشفة الموسم</button>
-        <button id="signout">خروج</button>
+        <button type="button" id="refresh">تحديث</button>
+        <button type="button" id="clear" class="danger">أرشفة سجل الموقع</button>
+        <button type="button" id="undo" hidden>تراجع</button>
+        <button type="button" id="season-archive" class="danger" hidden>أرشفة الموسم</button>
+        <button type="button" id="signout">خروج</button>
       </div>
     </div>
 
@@ -192,8 +192,8 @@ pre.detail{background:var(--bg);border:1px solid var(--line);border-radius:8px;p
   <label>اللون</label>
   <div class="sw" id="f-colors"></div>
   <div class="dlg-actions">
-    <button class="primary" id="f-save">حفظ</button>
-    <button id="f-cancel">إلغاء</button>
+    <button type="button" class="primary" id="f-save">حفظ</button>
+    <button type="button" id="f-cancel">إلغاء</button>
   </div>
 </dialog>
 
@@ -202,8 +202,8 @@ pre.detail{background:var(--bg);border:1px solid var(--line);border-radius:8px;p
   <label for="r-name">الاسم الجديد</label>
   <input type="text" id="r-name" maxlength="20">
   <div class="dlg-actions">
-    <button class="primary" id="r-save">حفظ</button>
-    <button id="r-cancel">إلغاء</button>
+    <button type="button" class="primary" id="r-save">حفظ</button>
+    <button type="button" id="r-cancel">إلغاء</button>
   </div>
 </dialog>
 
@@ -211,17 +211,12 @@ pre.detail{background:var(--bg);border:1px solid var(--line);border-radius:8px;p
   <b style="color:var(--text)">تفاصيل المحاولة</b>
   <pre class="detail" id="detail-txt"></pre>
   <div class="dlg-actions">
-    <button class="primary" id="detail-copy">نسخ النتيجة</button>
-    <button id="detail-close">إغلاق</button>
+    <button type="button" class="primary" id="detail-copy">نسخ النتيجة</button>
+    <button type="button" id="detail-close">إغلاق</button>
   </div>
 </dialog>
 
 <script type="module">
-import { firebaseConfig } from './firebase-config.js';
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, doc, query, orderBy, limit, getDocs, getDoc, setDoc, updateDoc, deleteDoc, deleteField } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-
 const OWNER_EMAIL = 'aserqaht@gmail.com';
 const $ = id => document.getElementById(id);
 const GAMES = { 'easy-hack-game': 'اللعبة الشاملة', 'memory-grid': 'ذاكرة المربعات', 'guess-the-code': 'خمّن الرمز', 'follow-pattern': 'اتبع النمط', 'neural-link': 'الرابط العصبي', 'site': 'الموقع' };
@@ -230,11 +225,22 @@ const MAX_EVENTS = 2000;
 const fmt = d => d.toLocaleString('ar-SA', { numberingSystem: 'latn', dateStyle: 'short', timeStyle: 'short' });
 const fmtMs = ms => Math.floor(ms / 60000) + ':' + ((ms % 60000) / 1000).toFixed(2).padStart(5, '0');
 
-function splitEvents(events, meta, clears) {
-  const g = clears.length ? clears[clears.length - 1] : 0;
+let events = [], runs = [], attempts = [], meta = {}, clears = [], tab = 'site', editing = null, editingRunId = null, pickedColor = '';
+let authorized = false, auth = null, db = null, fsMod = null, authMod = null;
+
+function note(t) { $('note').textContent = t; $('note').hidden = !t; }
+function clearDashboardState() {
+  events = []; runs = []; attempts = []; meta = {}; clears = [];
+  $('games').replaceChildren(); $('visitors').replaceChildren(); $('runs-body').replaceChildren();
+  $('fails-body').replaceChildren(); $('arch-visitors').replaceChildren(); $('runs-archive').replaceChildren();
+  note('');
+}
+
+function splitEvents(evList, m, cl) {
+  const g = cl.length ? cl[cl.length - 1] : 0;
   const active = [], archived = [];
-  for (const e of events) {
-    const cut = Math.max(g, (meta[e.vid] && meta[e.vid].archivedAt) || 0);
+  for (const e of evList) {
+    const cut = Math.max(g, (m[e.vid] && m[e.vid].archivedAt) || 0);
     (e.ts.getTime() > cut ? active : archived).push(e);
   }
   return { active, archived };
@@ -251,346 +257,273 @@ function aggregate(evs) {
   }
   return [...by.values()];
 }
-function numbering(events) { const m = new Map(); for (const e of events) if (!m.has(e.vid)) m.set(e.vid, m.size + 1); return m; }
+function numbering(evList) { const m = new Map(); for (const e of evList) if (!m.has(e.vid)) m.set(e.vid, m.size + 1); return m; }
+const qText = () => $('search').value.trim().toLowerCase();
 
-function clearDashboardState() {
-  events = []; runs = []; attempts = []; meta = {}; clears = [];
-  $('games').replaceChildren();
-  $('visitors').replaceChildren();
-  $('runs-body').replaceChildren();
-  $('fails-body').replaceChildren();
-  $('arch-visitors').replaceChildren();
-  $('runs-archive').replaceChildren();
-  note('');
+function btn(text, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'small'; b.textContent = text; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
+function row(cells) { const tr = document.createElement('tr'); cells.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.append(td); }); return tr; }
+
+function render() {
+  $('tab-site').setAttribute('aria-pressed', tab === 'site');
+  $('tab-challenge').setAttribute('aria-pressed', tab === 'challenge');
+  $('tab-archive').setAttribute('aria-pressed', tab === 'archive');
+  $('site-view').hidden = tab !== 'site';
+  $('challenge-view').hidden = tab !== 'challenge';
+  $('archive-view').hidden = tab !== 'archive';
+  $('clear').hidden = tab !== 'site';
+  $('undo').hidden = !clears.length || tab !== 'site';
+  $('season-archive').hidden = tab !== 'challenge';
+  $('filter-named').hidden = tab !== 'site';
+  $('mode-desc').textContent = tab === 'site' ? 'الموقع الشخصي والألعاب الفردية' : tab === 'challenge' ? 'بطولة اللعبة الشاملة (4 مراحل)' : 'الأرشيف الكامل للموقع والمواسم';
+  if (tab === 'site') renderSite();
+  else if (tab === 'challenge') renderChallenge();
+  else renderArchive();
 }
 
-let events = [], runs = [], attempts = [], meta = {}, clears = [], tab = 'site', editing = null, editingRunId = null, pickedColor = '';
-
-if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
-  $('login').hidden = false; $('signin').hidden = true; $('err').textContent = 'أكمل ملف firebase-config.js أولاً.';
-} else {
-  const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-  let authorized = false;
-
-  $('signin').onclick = () => {
-    $('err').textContent = '';
-    $('denied').hidden = true;
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
-    signInWithPopup(auth, provider).catch(e => {
-      if (e.code !== 'auth/popup-closed-by-user') $('err').textContent = 'تعذر تسجيل الدخول: ' + e.code;
-    });
-  };
-  $('signout').onclick = () => { authorized = false; clearDashboardState(); signOut(auth); };
-  $('refresh').onclick = () => { if (authorized) load(); };
-  $('range').onchange = () => { if (authorized) render(); };
-  $('search').oninput = () => { if (authorized) render(); };
-  $('filter-named').onchange = () => { if (authorized) render(); };
-  $('tab-site').onclick = () => { tab = 'site'; if (authorized) render(); };
-  $('tab-challenge').onclick = () => { tab = 'challenge'; if (authorized) render(); };
-  $('tab-archive').onclick = () => { tab = 'archive'; if (authorized) render(); };
-  $('export-csv').onclick = () => { if (authorized) exportCsv(); };
-
-  onAuthStateChanged(auth, async user => {
-    const isOwnerAccount = !!(user && (user.email || '').toLowerCase() === OWNER_EMAIL && user.emailVerified);
-    if (!user) {
-      authorized = false;
-      clearDashboardState();
-      $('app').hidden = true;
-      $('login').hidden = false;
-      return;
-    }
-    if (!isOwnerAccount) {
-      authorized = false;
-      clearDashboardState();
-      $('app').hidden = true;
-      $('login').hidden = false;
-      $('denied').hidden = false;
-      $('err').textContent = `الحساب (${user.email || 'غير معروف'}) ليس له صلاحية فتح هذه الصفحة.`;
-      await signOut(auth).catch(() => {});
-      return;
-    }
-    authorized = true;
-    $('denied').hidden = true;
-    $('err').textContent = '';
-    $('login').hidden = true;
-    $('app').hidden = false;
-    try { localStorage.setItem('owner', '1'); } catch (e) {}
-    load();
+function renderSite() {
+  const { active } = splitEvents(events, meta, clears);
+  const num = numbering(events);
+  const days = +$('range').value, from = days ? Date.now() - days * 864e5 : 0;
+  let vs = aggregate(active.filter(e => e.ts.getTime() >= from)).sort((a, b) => b.last - a.last);
+  const q = qText(), onlyNamed = $('filter-named').value === 'named';
+  vs = vs.filter(v => {
+    const m = meta[v.vid] || {};
+    const name = m.name || v.names[v.names.length - 1] || '';
+    if (onlyNamed && !name) return false;
+    return !q || (name + ' ' + (v.device || '') + ' ' + v.vid).toLowerCase().includes(q);
   });
+  $('c-visitors').textContent = vs.length;
+  $('c-visits').textContent = vs.reduce((s, v) => s + v.visits, 0);
+  $('c-return').textContent = vs.filter(v => v.visits >= 2).length;
+  $('c-plays').textContent = vs.reduce((s, v) => s + v.plays, 0);
 
-  async function load() {
-    if (!authorized) return;
-    note('جارٍ التحميل…');
-    try {
-      const snap = await getDocs(query(collection(db, 'events'), orderBy('ts', 'desc'), limit(MAX_EVENTS)));
-      events = snap.docs.map(d => { const x = d.data(); return { ...x, ts: x.ts ? x.ts.toDate() : new Date(0) }; }).reverse();
-      let extra = '';
-      meta = {}; clears = []; runs = []; attempts = [];
-      try {
-        (await getDocs(collection(db, 'visitorMeta'))).forEach(d => { meta[d.id] = d.data(); });
-        const s = await getDoc(doc(db, 'settings', 'owner'));
-        if (s.exists() && Array.isArray(s.data().clears)) clears = s.data().clears;
-      } catch (e) { extra += 'تعذر قراءة الأسماء والأرشيف. '; }
-      try {
-        const rSnap = await getDocs(query(collection(db, 'runs'), orderBy('ms', 'asc'), limit(200)));
-        runs = rSnap.docs.map(d => ({ id: d.id, ...d.data(), tsDate: d.data().ts ? d.data().ts.toDate() : new Date(0) }));
-        const aSnap = await getDocs(query(collection(db, 'attempts'), limit(200)));
-        attempts = aSnap.docs.map(d => ({ id: d.id, ...d.data(), tsDate: d.data().ts ? d.data().ts.toDate() : new Date(0) }));
-      } catch (e) { extra += 'تعذر قراءة runs/attempts. '; }
-      note(extra + (events.length >= MAX_EVENTS ? 'تم عرض آخر ' + MAX_EVENTS + ' سجل فقط.' : ''));
-      render();
-    } catch (e) { note('تعذر التحميل. (' + (e.code || e.message) + ')'); }
-  }
-  function note(t) { $('note').textContent = t; $('note').hidden = !t; }
+  const g = {};
+  vs.forEach(v => Object.entries(v.games).forEach(([k, n]) => { (g[k] = g[k] || { plays: 0, who: 0 }).plays += n; g[k].who++; }));
+  const gb = $('games'); gb.replaceChildren();
+  Object.entries(g).sort((a, b) => b[1].plays - a[1].plays).forEach(([k, x]) => gb.append(row([GAMES[k] || k, x.plays, x.who])));
+  if (!gb.children.length) gb.append(row(['لا يوجد لعب', '', '']));
 
-  const qText = () => $('search').value.trim().toLowerCase();
-
-  function render() {
-    $('tab-site').setAttribute('aria-pressed', tab === 'site');
-    $('tab-challenge').setAttribute('aria-pressed', tab === 'challenge');
-    $('tab-archive').setAttribute('aria-pressed', tab === 'archive');
-
-    $('site-view').hidden = tab !== 'site';
-    $('challenge-view').hidden = tab !== 'challenge';
-    $('archive-view').hidden = tab !== 'archive';
-
-    $('clear').hidden = tab !== 'site';
-    $('undo').hidden = !clears.length || tab !== 'site';
-    $('season-archive').hidden = tab !== 'challenge';
-    $('filter-named').hidden = tab !== 'site';
-
-    $('mode-desc').textContent = tab === 'site' ? 'الموقع الشخصي والألعاب الفردية' : tab === 'challenge' ? 'بطولة اللعبة الشاملة (4 مراحل)' : 'الأرشيف الكامل للموقع والمواسم';
-
-    if (tab === 'site') renderSite();
-    else if (tab === 'challenge') renderChallenge();
-    else renderArchive();
-  }
-
-  function renderSite() {
-    const { active } = splitEvents(events, meta, clears);
-    const num = numbering(events);
-    const days = +$('range').value, from = days ? Date.now() - days * 864e5 : 0;
-    const ev = active.filter(e => e.ts.getTime() >= from);
-    let vs = aggregate(ev).sort((a, b) => b.last - a.last);
-
-    const q = qText(), onlyNamed = $('filter-named').value === 'named';
-    vs = vs.filter(v => {
-      const m = meta[v.vid] || {};
-      const name = m.name || v.names[v.names.length - 1] || '';
-      if (onlyNamed && !name) return false;
-      if (!q) return true;
-      return (name + ' ' + (v.device || '') + ' ' + v.vid).toLowerCase().includes(q);
-    });
-
-    $('c-visitors').textContent = vs.length;
-    $('c-visits').textContent = vs.reduce((s, v) => s + v.visits, 0);
-    $('c-return').textContent = vs.filter(v => v.visits >= 2).length;
-    $('c-plays').textContent = vs.reduce((s, v) => s + v.plays, 0);
-
-    const g = {};
-    vs.forEach(v => Object.entries(v.games).forEach(([k, n]) => { (g[k] = g[k] || { plays: 0, who: 0 }).plays += n; g[k].who++; }));
-    const gb = $('games'); gb.replaceChildren();
-    Object.entries(g).sort((a, b) => b[1].plays - a[1].plays).forEach(([k, x]) => gb.append(row([GAMES[k] || k, x.plays, x.who])));
-    if (!gb.children.length) gb.append(row(['لا يوجد لعب', '', '']));
-
-    const tb = $('visitors'); tb.replaceChildren();
-    vs.forEach(v => {
-      const m = meta[v.vid] || {};
-      const baseName = m.name || (v.names[v.names.length - 1] ? v.names[v.names.length - 1] : 'زائر مجهول');
-      const label = baseName + ' (#' + num.get(v.vid) + ')';
-      const tr = row([label, v.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays,
-        Object.entries(v.games).map(([k, n]) => (GAMES[k] || k) + ' ×' + n).join('، ') || '—', '']);
-      tr.className = 'row';
-      if (m.color) tr.style.setProperty('--c', m.color);
-      const first = tr.firstChild; first.prepend(Object.assign(document.createElement('span'), { className: 'dot' }));
-      if (m.color) first.firstChild.style.setProperty('--c', m.color);
-
-      const box = document.createElement('div'); box.className = 'actions';
-      box.append(btn('تسمية', () => openEdit(v.vid)));
-      box.append(btn('أرشفة', () => archiveOne(v.vid)));
-      tr.lastChild.append(box);
-
-      const lg = document.createElement('tr'); lg.className = 'log'; lg.hidden = true;
-      const td = document.createElement('td'); td.colSpan = 8;
-      td.textContent = v.log.slice(-30).reverse().map(e => fmt(e.ts) + ' — ' + (e.type === 'visit' ? 'دخل ' : e.type === 'name' ? 'كتب اسمه: ' : 'بدأ اللعب في ') + (GAMES[e.page] || e.page)).join('\n');
-      lg.append(td);
-      tr.onclick = () => { lg.hidden = !lg.hidden; };
-      tb.append(tr, lg);
-    });
-    if (!vs.length) tb.append(row(['لا توجد زيارات مطابقة', '', '', '', '', '', '', '']));
-  }
-
-  function renderChallenge() {
-    const q = qText();
-    const activeRuns = runs.filter(r => !r.archived && (!q || (r.name + ' ' + (r.device || '')).toLowerCase().includes(q)))
-      .sort((a, b) => a.ms - b.ms || (a.tsDate - b.tsDate));
-    const activeFails = attempts.filter(a => !a.archived && (!q || (a.name + ' ' + (a.device || '')).toLowerCase().includes(q)));
-    const total = activeRuns.length + activeFails.length;
-
-    $('ch-runs').textContent = activeRuns.length;
-    $('ch-fails').textContent = activeFails.length;
-    $('ch-best').textContent = activeRuns.length ? fmtMs(activeRuns[0].ms) : '—';
-    $('ch-rate').textContent = total ? Math.round((activeRuns.length / total) * 100) + '%' : '0%';
-
-    const stBox = $('stage-stats'); stBox.replaceChildren();
-    for (let i = 0; i < 4; i++) {
-      const vals = activeRuns.map(r => r.stages && r.stages[i] && r.stages[i].t).filter(n => typeof n === 'number');
-      const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length / 1000).toFixed(2) + 's' : '—';
-      stBox.append(Object.assign(document.createElement('div'), { className: 'st-box', innerHTML: `المرحلة ${i + 1}<b>${avg}</b>` }));
-    }
-
-    const body = $('runs-body'); body.replaceChildren();
-    activeRuns.forEach((r, i) => {
-      const stagesTxt = Array.isArray(r.stages) ? r.stages.map((s, idx) => `م${idx + 1}:${((s.t || 0) / 1000).toFixed(1)}s`).join(' | ') : '—';
-      const tr = row([i < 3 ? ['🥇', '🥈', '🥉'][i] : '#' + (i + 1), r.name, fmtMs(r.ms), stagesTxt, r.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(r.tsDate), '']);
-      tr.className = 'row' + (i === 0 ? ' me-top' : '');
-      const box = document.createElement('div'); box.className = 'actions';
-      box.append(btn('اسم', () => openRunEdit(r.id, r.name)));
-      box.append(btn('حذف', () => deleteRun(r.id)));
-      tr.lastChild.append(box);
-      tr.onclick = () => openRunDetail(r, i + 1);
-      body.append(tr);
-    });
-    if (!activeRuns.length) body.append(row(['—', 'لا توجد محاولات مكتملة في الموسم الحالي', '', '', '', '', '']));
-
-    const fb = $('fails-body'); fb.replaceChildren();
-    activeFails.slice(0, 50).forEach(a => {
-      fb.append(row([a.name || 'مجهول', 'المرحلة ' + (a.failedStage || '?'), (a.device || '') + ' / ' + (a.os || ''), fmt(a.tsDate)]));
-    });
-    if (!activeFails.length) fb.append(row(['—', 'لا توجد محاولات فاشلة مسجلة', '', '']));
-  }
-
-  function renderArchive() {
-    const { archived } = splitEvents(events, meta, clears);
-    const num = numbering(events);
-    const vs = aggregate(archived).sort((a, b) => b.last - a.last);
-
-    const tb = $('arch-visitors'); tb.replaceChildren();
-    vs.forEach(v => {
-      const m = meta[v.vid] || {};
-      const label = (m.name || 'زائر مجهول') + ' (#' + num.get(v.vid) + ')';
-      const tr = row([label, v.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays, '']);
-      if (m.archivedAt) tr.lastChild.append(btn('استرجاع', () => restoreOne(v.vid)));
-      tb.append(tr);
-    });
-    if (!vs.length) tb.append(row(['الأرشيف فارغ', '', '', '', '', '', '']));
-
-    const archivedRuns = runs.filter(r => r.archived).sort((a, b) => a.ms - b.ms || (a.tsDate - b.tsDate));
-    const arch = $('runs-archive'); arch.replaceChildren();
-    archivedRuns.forEach((r, i) => arch.append(row([r.seasonLabel || 'موسم سابق', '#' + (i + 1), r.name, fmtMs(r.ms), fmt(r.tsDate)])));
-    if (!archivedRuns.length) arch.append(row(['—', 'لا توجد مواسم مؤرشفة بعد', '', '', '']));
-  }
-
-  function openRunDetail(r, rank) {
-    const lines = [
-      `المركز: #${rank}`,
-      `الاسم: ${r.name}`,
-      `الوقت الإجمالي: ${fmtMs(r.ms)}`,
-      `الجهاز / النظام: ${r.device || '-'} / ${r.os || '-'}`,
-      `التاريخ: ${fmt(r.tsDate)}`,
-      'المراحل:',
-      ...(Array.isArray(r.stages) ? r.stages.map((s, idx) => `  م${idx + 1}: ${((s.t || 0) / 1000).toFixed(2)}s`) : [])
-    ];
-    $('detail-txt').textContent = lines.join('\n');
-    $('detail-copy').onclick = () => navigator.clipboard?.writeText($('detail-txt').textContent).catch(() => {});
-    $('detail-dlg').showModal();
-  }
-  $('detail-close').onclick = () => $('detail-dlg').close();
-
-  function exportCsv() {
-    let rows = [];
-    if (tab === 'challenge') {
-      rows = [['Rank', 'Name', 'TotalMs', 'Device', 'Date']];
-      runs.filter(r => !r.archived).sort((a, b) => a.ms - b.ms).forEach((r, i) => rows.push([i + 1, r.name, r.ms, r.device || '', fmt(r.tsDate)]));
-    } else {
-      const { active } = splitEvents(events, meta, clears);
-      rows = [['Visitor', 'Device', 'Visits', 'Plays', 'LastVisit']];
-      aggregate(active).forEach(v => rows.push([(meta[v.vid]?.name || v.vid), v.device || '', v.visits, v.plays, fmt(v.last)]));
-    }
-    const csv = rows.map(r => r.map(x => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
-    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: tab + '-report.csv' });
-    a.click();
-  }
-
-  function btn(text, fn) { const b = document.createElement('button'); b.className = 'small'; b.textContent = text; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
-  function row(cells) { const tr = document.createElement('tr'); cells.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.append(td); }); return tr; }
-
-  async function saveClears() { await setDoc(doc(db, 'settings', 'owner'), { clears }); }
-  $('clear').onclick = async () => {
-    if (!confirm('نقل سجل الموقع الحالي إلى الأرشيف؟')) return;
-    clears = [...clears, Date.now()];
-    try { await saveClears(); render(); } catch (e) { clears.pop(); note('تعذر الحفظ.'); }
-  };
-  $('undo').onclick = async () => {
-    const last = clears[clears.length - 1];
-    clears = clears.slice(0, -1);
-    try { await saveClears(); render(); } catch (e) { clears.push(last); note('تعذر الحفظ.'); }
-  };
-  async function archiveOne(vid) {
-    if (!confirm('نقل سجل هذا الزائر إلى الأرشيف؟')) return;
-    const t = Date.now();
-    try { await setDoc(doc(db, 'visitorMeta', vid), { archivedAt: t }, { merge: true }); meta[vid] = { ...meta[vid], archivedAt: t }; render(); }
-    catch (e) { note('تعذر الحفظ.'); }
-  }
-  async function restoreOne(vid) {
-    try { await setDoc(doc(db, 'visitorMeta', vid), { archivedAt: deleteField() }, { merge: true }); const m = { ...meta[vid] }; delete m.archivedAt; meta[vid] = m; render(); }
-    catch (e) { note('تعذر الحفظ.'); }
-  }
-
-  $('season-archive').onclick = async () => {
-    const label = prompt('اكتب اسم الموسم للأرشيف:', 'الموسم 1 - ديسمبر 2026');
-    if (!label) return;
-    try {
-      for (const r of runs.filter(x => !x.archived)) { await updateDoc(doc(db, 'runs', r.id), { archived: true, seasonLabel: label }); r.archived = true; r.seasonLabel = label; }
-      for (const a of attempts.filter(x => !x.archived)) { await updateDoc(doc(db, 'attempts', a.id), { archived: true, seasonLabel: label }); a.archived = true; }
-      renderChallenge();
-    } catch (e) { note('تعذر أرشفة الموسم.'); }
-  };
-
-  function openRunEdit(id, currentName) { editingRunId = id; $('r-name').value = currentName || ''; $('run-dlg').showModal(); }
-  $('r-cancel').onclick = () => $('run-dlg').close();
-  $('r-save').onclick = async () => {
-    const next = $('r-name').value.trim().slice(0, 20);
-    if (next.length < 2) return;
-    try {
-      await updateDoc(doc(db, 'runs', editingRunId), { name: next });
-      const rowObj = runs.find(r => r.id === editingRunId);
-      if (rowObj) rowObj.name = next;
-      $('run-dlg').close(); renderChallenge();
-    } catch (e) { $('run-dlg').close(); note('تعذر تعديل الاسم.'); }
-  };
-  async function deleteRun(id) {
-    if (!confirm('حذف هذه النتيجة نهائياً؟')) return;
-    try { await deleteDoc(doc(db, 'runs', id)); runs = runs.filter(r => r.id !== id); renderChallenge(); }
-    catch (e) { note('تعذر الحذف.'); }
-  }
-
-  const colorBox = $('f-colors');
-  function drawColors() {
-    colorBox.replaceChildren();
-    const none = document.createElement('button'); none.type = 'button'; none.textContent = '✕'; none.style.cssText = '--c:transparent;border-color:var(--line);color:var(--muted)';
-    none.setAttribute('aria-pressed', pickedColor === ''); none.setAttribute('aria-label', 'بدون لون'); none.onclick = () => { pickedColor = ''; drawColors(); };
-    colorBox.append(none);
-    PALETTE.forEach(c => {
-      const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c);
-      b.setAttribute('aria-pressed', pickedColor.toLowerCase() === c.toLowerCase()); b.setAttribute('aria-label', c);
-      b.onclick = () => { pickedColor = c; drawColors(); };
-      colorBox.append(b);
-    });
-    const inp = document.createElement('input'); inp.type = 'color'; inp.value = /^#[0-9a-f]{6}$/i.test(pickedColor) ? pickedColor : '#38bdf8'; inp.setAttribute('aria-label', 'لون مخصص');
-    inp.oninput = () => { pickedColor = inp.value; drawColors(); };
-    colorBox.append(inp);
-  }
-  function openEdit(vid) { editing = vid; const m = meta[vid] || {}; $('f-name').value = m.name || ''; pickedColor = m.color || ''; drawColors(); $('dlg').showModal(); }
-  $('f-cancel').onclick = () => $('dlg').close();
-  $('f-save').onclick = async () => {
-    const name = $('f-name').value.trim().slice(0, 40), color = /^#[0-9a-f]{6}$/i.test(pickedColor) ? pickedColor : '';
-    try { await setDoc(doc(db, 'visitorMeta', editing), { name, color }, { merge: true }); meta[editing] = { ...meta[editing], name, color }; $('dlg').close(); render(); }
-    catch (e) { $('dlg').close(); note('تعذر الحفظ.'); }
-  };
+  const tb = $('visitors'); tb.replaceChildren();
+  vs.forEach(v => {
+    const m = meta[v.vid] || {};
+    const baseName = m.name || (v.names[v.names.length - 1] ? v.names[v.names.length - 1] : 'زائر مجهول');
+    const tr = row([baseName + ' (#' + num.get(v.vid) + ')', v.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays,
+      Object.entries(v.games).map(([k, n]) => (GAMES[k] || k) + ' ×' + n).join('، ') || '—', '']);
+    tr.className = 'row';
+    if (m.color) tr.style.setProperty('--c', m.color);
+    const first = tr.firstChild; first.prepend(Object.assign(document.createElement('span'), { className: 'dot' }));
+    if (m.color) first.firstChild.style.setProperty('--c', m.color);
+    const box = document.createElement('div'); box.className = 'actions';
+    box.append(btn('تسمية', () => openEdit(v.vid)), btn('أرشفة', () => archiveOne(v.vid)));
+    tr.lastChild.append(box);
+    const lg = document.createElement('tr'); lg.className = 'log'; lg.hidden = true;
+    const td = document.createElement('td'); td.colSpan = 8;
+    td.textContent = v.log.slice(-30).reverse().map(e => fmt(e.ts) + ' — ' + (e.type === 'visit' ? 'دخل ' : e.type === 'name' ? 'كتب اسمه: ' : 'بدأ اللعب في ') + (GAMES[e.page] || e.page)).join('\n');
+    lg.append(td); tr.onclick = () => { lg.hidden = !lg.hidden; }; tb.append(tr, lg);
+  });
+  if (!vs.length) tb.append(row(['لا توجد زيارات مطابقة', '', '', '', '', '', '', '']));
 }
+
+function renderChallenge() {
+  const q = qText();
+  const activeRuns = runs.filter(r => !r.archived && (!q || (r.name + ' ' + (r.device || '')).toLowerCase().includes(q))).sort((a, b) => a.ms - b.ms || (a.tsDate - b.tsDate));
+  const activeFails = attempts.filter(a => !a.archived && (!q || (a.name + ' ' + (a.device || '')).toLowerCase().includes(q)));
+  const total = activeRuns.length + activeFails.length;
+  $('ch-runs').textContent = activeRuns.length; $('ch-fails').textContent = activeFails.length;
+  $('ch-best').textContent = activeRuns.length ? fmtMs(activeRuns[0].ms) : '—';
+  $('ch-rate').textContent = total ? Math.round((activeRuns.length / total) * 100) + '%' : '0%';
+  const stBox = $('stage-stats'); stBox.replaceChildren();
+  for (let i = 0; i < 4; i++) {
+    const vals = activeRuns.map(r => r.stages && r.stages[i] && r.stages[i].t).filter(n => typeof n === 'number');
+    const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length / 1000).toFixed(2) + 's' : '—';
+    stBox.append(Object.assign(document.createElement('div'), { className: 'st-box', innerHTML: `المرحلة ${i + 1}<b>${avg}</b>` }));
+  }
+  const body = $('runs-body'); body.replaceChildren();
+  activeRuns.forEach((r, i) => {
+    const stagesTxt = Array.isArray(r.stages) ? r.stages.map((s, idx) => `م${idx + 1}:${((s.t || 0) / 1000).toFixed(1)}s`).join(' | ') : '—';
+    const tr = row([i < 3 ? ['🥇', '🥈', '🥉'][i] : '#' + (i + 1), r.name, fmtMs(r.ms), stagesTxt, r.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(r.tsDate), '']);
+    tr.className = 'row' + (i === 0 ? ' me-top' : '');
+    const box = document.createElement('div'); box.className = 'actions';
+    box.append(btn('اسم', () => openRunEdit(r.id, r.name)), btn('حذف', () => deleteRun(r.id)));
+    tr.lastChild.append(box); tr.onclick = () => openRunDetail(r, i + 1); body.append(tr);
+  });
+  if (!activeRuns.length) body.append(row(['—', 'لا توجد محاولات مكتملة في الموسم الحالي', '', '', '', '', '']));
+  const fb = $('fails-body'); fb.replaceChildren();
+  activeFails.slice(0, 50).forEach(a => fb.append(row([a.name || 'مجهول', 'المرحلة ' + (a.failedStage || '?'), (a.device || '') + ' / ' + (a.os || ''), fmt(a.tsDate)])));
+  if (!activeFails.length) fb.append(row(['—', 'لا توجد محاولات فاشلة مسجلة', '', '']));
+}
+
+function renderArchive() {
+  const { archived } = splitEvents(events, meta, clears);
+  const num = numbering(events);
+  const vs = aggregate(archived).sort((a, b) => b.last - a.last);
+  const tb = $('arch-visitors'); tb.replaceChildren();
+  vs.forEach(v => {
+    const m = meta[v.vid] || {};
+    const tr = row([(m.name || 'زائر مجهول') + ' (#' + num.get(v.vid) + ')', v.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays, '']);
+    if (m.archivedAt) tr.lastChild.append(btn('استرجاع', () => restoreOne(v.vid)));
+    tb.append(tr);
+  });
+  if (!vs.length) tb.append(row(['الأرشيف فارغ', '', '', '', '', '', '']));
+  const archivedRuns = runs.filter(r => r.archived).sort((a, b) => a.ms - b.ms || (a.tsDate - b.tsDate));
+  const arch = $('runs-archive'); arch.replaceChildren();
+  archivedRuns.forEach((r, i) => arch.append(row([r.seasonLabel || 'موسم سابق', '#' + (i + 1), r.name, fmtMs(r.ms), fmt(r.tsDate)])));
+  if (!archivedRuns.length) arch.append(row(['—', 'لا توجد مواسم مؤرشفة بعد', '', '', '']));
+}
+
+function openRunDetail(r, rank) {
+  $('detail-txt').textContent = [`المركز: #${rank}`, `الاسم: ${r.name}`, `الوقت الإجمالي: ${fmtMs(r.ms)}`, `الجهاز / النظام: ${r.device || '-'} / ${r.os || '-'}`, `التاريخ: ${fmt(r.tsDate)}`, 'المراحل:', ...(Array.isArray(r.stages) ? r.stages.map((s, idx) => `  م${idx + 1}: ${((s.t || 0) / 1000).toFixed(2)}s`) : [])].join('\n');
+  $('detail-copy').onclick = () => navigator.clipboard?.writeText($('detail-txt').textContent).catch(() => {});
+  $('detail-dlg').showModal();
+}
+$('detail-close').onclick = () => $('detail-dlg').close();
+
+function exportCsv() {
+  let rows = tab === 'challenge'
+    ? [['Rank', 'Name', 'TotalMs', 'Device', 'Date'], ...runs.filter(r => !r.archived).sort((a, b) => a.ms - b.ms).map((r, i) => [i + 1, r.name, r.ms, r.device || '', fmt(r.tsDate)])]
+    : [['Visitor', 'Device', 'Visits', 'Plays', 'LastVisit'], ...aggregate(splitEvents(events, meta, clears).active).map(v => [(meta[v.vid]?.name || v.vid), v.device || '', v.visits, v.plays, fmt(v.last)])];
+  const csv = rows.map(r => r.map(x => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })), download: tab + '-report.csv' });
+  a.click();
+}
+
+async function load() {
+  if (!authorized || !db || !fsMod) return;
+  note('جارٍ التحميل…');
+  try {
+    const { collection, doc, query, orderBy, limit, getDocs, getDoc } = fsMod;
+    const snap = await getDocs(query(collection(db, 'events'), orderBy('ts', 'desc'), limit(MAX_EVENTS)));
+    events = snap.docs.map(d => { const x = d.data(); return { ...x, ts: x.ts ? x.ts.toDate() : new Date(0) }; }).reverse();
+    let extra = ''; meta = {}; clears = []; runs = []; attempts = [];
+    try {
+      (await getDocs(collection(db, 'visitorMeta'))).forEach(d => { meta[d.id] = d.data(); });
+      const s = await getDoc(doc(db, 'settings', 'owner'));
+      if (s.exists() && Array.isArray(s.data().clears)) clears = s.data().clears;
+    } catch (e) { extra += 'تعذر قراءة الأسماء والأرشيف. '; }
+    try {
+      const rSnap = await getDocs(query(collection(db, 'runs'), orderBy('ms', 'asc'), limit(200)));
+      runs = rSnap.docs.map(d => ({ id: d.id, ...d.data(), tsDate: d.data().ts ? d.data().ts.toDate() : new Date(0) }));
+      const aSnap = await getDocs(query(collection(db, 'attempts'), limit(200)));
+      attempts = aSnap.docs.map(d => ({ id: d.id, ...d.data(), tsDate: d.data().ts ? d.data().ts.toDate() : new Date(0) }));
+    } catch (e) { extra += 'تعذر قراءة runs/attempts. '; }
+    note(extra + (events.length >= MAX_EVENTS ? 'تم عرض آخر ' + MAX_EVENTS + ' سجل فقط.' : ''));
+    render();
+  } catch (e) { note('تعذر التحميل. (' + (e.code || e.message) + ')'); }
+}
+
+$('tab-site').onclick = () => { tab = 'site'; if (authorized) render(); };
+$('tab-challenge').onclick = () => { tab = 'challenge'; if (authorized) render(); };
+$('tab-archive').onclick = () => { tab = 'archive'; if (authorized) render(); };
+$('range').onchange = () => { if (authorized) render(); };
+$('search').oninput = () => { if (authorized) render(); };
+$('filter-named').onchange = () => { if (authorized) render(); };
+$('refresh').onclick = () => { if (authorized) load(); };
+$('export-csv').onclick = () => { if (authorized) exportCsv(); };
+
+$('clear').onclick = async () => {
+  if (!confirm('نقل سجل الموقع الحالي إلى الأرشيف؟')) return;
+  clears = [...clears, Date.now()];
+  try { await fsMod.setDoc(fsMod.doc(db, 'settings', 'owner'), { clears }); render(); } catch (e) { clears.pop(); note('تعذر الحفظ.'); }
+};
+$('undo').onclick = async () => {
+  const last = clears[clears.length - 1]; clears = clears.slice(0, -1);
+  try { await fsMod.setDoc(fsMod.doc(db, 'settings', 'owner'), { clears }); render(); } catch (e) { clears.push(last); note('تعذر الحفظ.'); }
+};
+async function archiveOne(vid) {
+  if (!confirm('نقل سجل هذا الزائر إلى الأرشيف؟')) return;
+  const t = Date.now();
+  try { await fsMod.setDoc(fsMod.doc(db, 'visitorMeta', vid), { archivedAt: t }, { merge: true }); meta[vid] = { ...meta[vid], archivedAt: t }; render(); } catch (e) { note('تعذر الحفظ.'); }
+}
+async function restoreOne(vid) {
+  try { await fsMod.setDoc(fsMod.doc(db, 'visitorMeta', vid), { archivedAt: fsMod.deleteField() }, { merge: true }); const m = { ...meta[vid] }; delete m.archivedAt; meta[vid] = m; render(); } catch (e) { note('تعذر الحفظ.'); }
+}
+$('season-archive').onclick = async () => {
+  const label = prompt('اكتب اسم الموسم للأرشيف:', 'الموسم 1 - ديسمبر 2026');
+  if (!label) return;
+  try {
+    for (const r of runs.filter(x => !x.archived)) { await fsMod.updateDoc(fsMod.doc(db, 'runs', r.id), { archived: true, seasonLabel: label }); r.archived = true; r.seasonLabel = label; }
+    for (const a of attempts.filter(x => !x.archived)) { await fsMod.updateDoc(fsMod.doc(db, 'attempts', a.id), { archived: true, seasonLabel: label }); a.archived = true; }
+    renderChallenge();
+  } catch (e) { note('تعذر أرشفة الموسم.'); }
+};
+function openRunEdit(id, currentName) { editingRunId = id; $('r-name').value = currentName || ''; $('run-dlg').showModal(); }
+$('r-cancel').onclick = () => $('run-dlg').close();
+$('r-save').onclick = async () => {
+  const next = $('r-name').value.trim().slice(0, 20); if (next.length < 2) return;
+  try { await fsMod.updateDoc(fsMod.doc(db, 'runs', editingRunId), { name: next }); const rowObj = runs.find(r => r.id === editingRunId); if (rowObj) rowObj.name = next; $('run-dlg').close(); renderChallenge(); } catch (e) { $('run-dlg').close(); note('تعذر تعديل الاسم.'); }
+};
+async function deleteRun(id) {
+  if (!confirm('حذف هذه النتيجة نهائياً؟')) return;
+  try { await fsMod.deleteDoc(fsMod.doc(db, 'runs', id)); runs = runs.filter(r => r.id !== id); renderChallenge(); } catch (e) { note('تعذر الحذف.'); }
+}
+
+const colorBox = $('f-colors');
+function drawColors() {
+  colorBox.replaceChildren();
+  const none = document.createElement('button'); none.type = 'button'; none.textContent = '✕'; none.style.cssText = '--c:transparent;border-color:var(--line);color:var(--muted)';
+  none.setAttribute('aria-pressed', pickedColor === ''); none.onclick = () => { pickedColor = ''; drawColors(); }; colorBox.append(none);
+  PALETTE.forEach(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c);
+    b.setAttribute('aria-pressed', pickedColor.toLowerCase() === c.toLowerCase()); b.onclick = () => { pickedColor = c; drawColors(); }; colorBox.append(b);
+  });
+  const inp = document.createElement('input'); inp.type = 'color'; inp.value = /^#[0-9a-f]{6}$/i.test(pickedColor) ? pickedColor : '#38bdf8';
+  inp.oninput = () => { pickedColor = inp.value; }; colorBox.append(inp);
+}
+function openEdit(vid) { editing = vid; const m = meta[vid] || {}; $('f-name').value = m.name || ''; pickedColor = m.color || ''; drawColors(); $('dlg').showModal(); }
+$('f-cancel').onclick = () => $('dlg').close();
+$('f-save').onclick = async () => {
+  const name = $('f-name').value.trim().slice(0, 40), color = /^#[0-9a-f]{6}$/i.test(pickedColor) ? pickedColor : '';
+  try { await fsMod.setDoc(fsMod.doc(db, 'visitorMeta', editing), { name, color }, { merge: true }); meta[editing] = { ...meta[editing], name, color }; $('dlg').close(); render(); } catch (e) { $('dlg').close(); note('تعذر الحفظ.'); }
+};
+
+(async () => {
+  try {
+    const [{ firebaseConfig }, { initializeApp }, authPkg, firestorePkg] = await Promise.all([
+      import('./firebase-config.js'),
+      import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+    ]);
+    authMod = authPkg; fsMod = firestorePkg;
+    if (!firebaseConfig || String(firebaseConfig.apiKey).startsWith('PASTE')) {
+      $('signin').disabled = true;
+      $('err').textContent = 'أكمل ملف firebase-config.js أولاً.';
+      return;
+    }
+    const app = initializeApp(firebaseConfig);
+    auth = authMod.getAuth(app);
+    db = fsMod.getFirestore(app);
+
+    $('signin').onclick = () => {
+      $('err').textContent = '';
+      $('denied').hidden = true;
+      const provider = new authMod.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      authMod.signInWithPopup(auth, provider).catch(e => {
+        if (e.code !== 'auth/popup-closed-by-user') $('err').textContent = 'تعذر تسجيل الدخول: ' + (e.code || e.message);
+      });
+    };
+    $('signout').onclick = () => { authorized = false; clearDashboardState(); authMod.signOut(auth).catch(() => {}); };
+
+    authMod.onAuthStateChanged(auth, async user => {
+      const isOwnerAccount = !!(user && (user.email || '').toLowerCase() === OWNER_EMAIL && user.emailVerified);
+      if (!user) {
+        authorized = false; clearDashboardState(); $('app').hidden = true; $('login').hidden = false; return;
+      }
+      if (!isOwnerAccount) {
+        authorized = false; clearDashboardState(); $('app').hidden = true; $('login').hidden = false;
+        $('denied').hidden = false; $('err').textContent = `الحساب (${user.email || 'غير معروف'}) ليس له صلاحية فتح هذه الصفحة.`;
+        await authMod.signOut(auth).catch(() => {}); return;
+      }
+      authorized = true; $('denied').hidden = true; $('err').textContent = '';
+      $('login').hidden = true; $('app').hidden = false;
+      try { localStorage.setItem('owner', '1'); } catch (e) {}
+      load();
+    });
+  } catch (e) {
+    $('err').textContent = 'تعذر تحميل خدمات الدخول: ' + (e.message || e);
+  }
+})();
 </script>
 </body>
 </html>
