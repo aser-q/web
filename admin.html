@@ -4,157 +4,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>لوحة المالك — Command Center</title>
+<title>لوحة المالك</title>
 <style>
-:root{
-  --bg:#070b14;
-  --bg2:#0d1424;
-  --card:rgba(19,27,43,.84);
-  --card-hover:rgba(27,39,62,.95);
-  --line:rgba(148,163,184,.16);
-  --text:#f8fafc;
-  --muted:#94a3b8;
-  --site:#38bdf8;
-  --site2:#818cf8;
-  --ch:#00ff41;
-  --gold:#fbbf24;
-  --danger:#fb7185;
-  --ok:#34d399;
-}
+:root{--bg:#0B0F19;--card:#161B26;--line:#262d3d;--text:#fff;--muted:#b4bccb;--accent:#38BDF8;--danger:#fb7185}
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:
-    radial-gradient(900px 500px at 90% -10%, rgba(56,189,248,.16), transparent 60%),
-    radial-gradient(800px 500px at 10% 10%, rgba(0,255,65,.09), transparent 55%),
-    linear-gradient(180deg, var(--bg), var(--bg2));
-  color:var(--muted);
-  font:15px/1.7 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;
-  min-height:100vh;
-  padding:1.4rem;
-}
-.wrap{max-width:1180px;margin:0 auto}
-
-/* Header */
-.top{
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
-  background:var(--card);backdrop-filter:blur(14px);
-  border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.35rem;
-  box-shadow:0 20px 50px rgba(0,0,0,.35);margin-bottom:1.15rem;
-}
-.brand{display:flex;align-items:center;gap:.85rem}
-.brand-badge{
-  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;
-  background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(0,255,65,.18));
-  border:1px solid rgba(255,255,255,.14);color:#fff;
-  box-shadow:0 0 24px rgba(56,189,248,.2);
-}
-h1{color:var(--text);font-size:1.35rem;letter-spacing:-.2px}
-.sub{font-size:.83rem;color:var(--muted)}
-.live-pill{
-  display:inline-flex;align-items:center;gap:.45rem;
-  padding:.3rem .75rem;border-radius:999px;font-size:.8rem;
-  background:rgba(52,211,153,.12);color:var(--ok);border:1px solid rgba(52,211,153,.3);
-}
-.live-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
-
-/* Controls */
-button,select,input{
-  font:inherit;background:rgba(10,15,26,.85);color:var(--text);
-  border:1px solid var(--line);border-radius:10px;padding:.48rem .95rem;
-  transition:.18s ease;
-}
+body{background:var(--bg);color:var(--muted);font:15.5px/1.7 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;padding:1.25rem}
+.wrap{max-width:1140px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+h1{color:var(--text);font-size:1.45rem}
+.sub{font-size:.85rem;color:var(--muted)}
+button,select,input{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.45rem .9rem}
 button{cursor:pointer}
-button:hover{border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
-button.primary{background:linear-gradient(135deg,var(--site),var(--site2));color:#04101a;border:0;font-weight:700;box-shadow:0 8px 24px rgba(56,189,248,.25)}
-button.danger{color:var(--danger);border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.07)}
-button.small{padding:.22rem .65rem;font-size:.8rem;border-radius:8px}
-
-.bar{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
-.tabs{display:flex;gap:.45rem;flex-wrap:wrap;background:rgba(9,13,22,.7);padding:.3rem;border-radius:14px;border:1px solid var(--line)}
-.tabs button{border:0;background:transparent;color:var(--muted);padding:.5rem 1rem;border-radius:10px;font-weight:600}
-.tabs button[data-t="site"][aria-pressed="true"]{background:linear-gradient(135deg,var(--site),var(--site2));color:#04101a;box-shadow:0 6px 20px rgba(56,189,248,.3)}
-.tabs button[data-t="challenge"][aria-pressed="true"]{background:linear-gradient(135deg,var(--ch),#10b981);color:#031408;box-shadow:0 6px 22px rgba(0,255,65,.28)}
-.tabs button[data-t="archive"][aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),#f97316);color:#180e02;box-shadow:0 6px 20px rgba(251,191,36,.25)}
-.tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
-
-/* Section banners */
-.banner{
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
-  padding:.9rem 1.15rem;border-radius:14px;margin-bottom:1.1rem;
-  border:1px solid var(--line);background:var(--card);
-}
-.banner.site{border-inline-start:4px solid var(--site)}
-.banner.ch{border-inline-start:4px solid var(--ch);box-shadow:0 0 30px rgba(0,255,65,.06)}
-.banner.arch{border-inline-start:4px solid var(--gold)}
-.banner b{color:var(--text);font-size:1rem;display:block}
-.banner span{font-size:.85rem;color:var(--muted)}
-
-/* Cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.85rem;margin-bottom:1.35rem}
-.card{
-  position:relative;overflow:hidden;
-  background:var(--card);backdrop-filter:blur(12px);
-  border:1px solid var(--line);border-radius:15px;padding:1.05rem 1.15rem;
-  transition:.2s ease;
-}
-.card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.26)}
-.card::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--accent,var(--site));opacity:.85}
-.card small{font-size:.8rem;color:var(--muted)}
-.card b{display:block;color:var(--text);font-size:1.85rem;line-height:1.25;margin-top:.15rem}
-
-/* Split bar */
-.split-box{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:1rem 1.2rem;margin-bottom:1.35rem}
-.split-head{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text);margin-bottom:.5rem}
-.split-track{height:11px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;display:flex}
-.split-fill{height:100%;background:linear-gradient(90deg,var(--site),var(--ch));transition:width .4s ease}
-
-/* Headings & Tables */
-h2{color:var(--text);font-size:1.08rem;margin:1.35rem 0 .65rem;display:flex;align-items:center;gap:.5rem}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:0 14px 36px rgba(0,0,0,.25)}
-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:780px}
-th,td{padding:.65rem .85rem;text-align:start;border-bottom:1px solid rgba(148,163,184,.11);white-space:nowrap}
-th{color:#cbd5e1;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px;background:rgba(15,23,42,.65)}
-tr.row{cursor:pointer;transition:.15s ease}
-tr.row:hover{background:rgba(56,189,248,.09)}
+button:hover{border-color:var(--accent)}
+button.primary,.tabs button[aria-pressed="true"]{background:var(--accent);color:#06121c;border-color:var(--accent);font-weight:700}
+button.danger{color:var(--danger);border-color:var(--danger);background:transparent}
+button.small{padding:.18rem .6rem;font-size:.8rem}
+.bar{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.tabs,.tools{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem;margin-bottom:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.95rem 1rem}
+.card b{display:block;color:var(--text);font-size:1.7rem;line-height:1.2}
+.card.hi{border-color:var(--accent)}
+h2{color:var(--text);font-size:1.05rem;margin:1.3rem 0 .55rem}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.9rem;min-width:760px}
+th,td{padding:.55rem .8rem;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--text)}
+tr.row{cursor:pointer} tr.row:hover{background:rgba(56,189,248,.08)}
 tr.row td:first-child{border-inline-start:4px solid var(--c,transparent)}
-tr.top1 td:first-child{color:var(--gold);font-weight:800}
-tr.log td{white-space:pre-line;background:rgba(6,10,18,.72);font-size:.84rem;color:#cbd5e1}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:.45rem;background:var(--c,transparent);box-shadow:0 0 8px var(--c,transparent)}
-.pill{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.76rem;font-weight:600;background:rgba(56,189,248,.14);color:var(--site)}
-.pill.ch{background:rgba(0,255,65,.14);color:var(--ch)}
-.msg{padding:1.25rem;background:var(--card);border:1px solid var(--line);border-radius:15px}
-.note{margin-bottom:1rem;padding:.7rem 1rem;border-radius:12px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#fde68a;font-size:.9rem}
-.actions{display:flex;gap:.4rem}
-
-/* Dialogs */
-dialog{background:#111827;color:var(--muted);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:1.3rem;width:min(92vw,390px);box-shadow:0 24px 60px rgba(0,0,0,.6)}
-dialog::backdrop{background:rgba(3,6,12,.75);backdrop-filter:blur(4px)}
-dialog label{display:block;color:var(--text);margin:.85rem 0 .35rem;font-size:.9rem}
+tr.me-top td:first-child{color:var(--accent);font-weight:700}
+tr.log td{white-space:pre-line;background:var(--bg);font-size:.84rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:.4rem;background:var(--c,transparent)}
+.msg{padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.note{margin-bottom:1rem;color:#fbbf24}
+.actions{display:flex;gap:.35rem}
+.stages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-bottom:1rem}
+.st-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.65rem .8rem;font-size:.88rem}
+.st-box b{color:var(--accent);display:block}
+dialog{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:1.2rem;width:min(92vw,420px)}
+dialog::backdrop{background:rgba(5,8,14,.72)}
+dialog label{display:block;color:var(--text);margin:.75rem 0 .3rem}
 dialog input[type=text]{width:100%}
-.sw{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
-.sw button{width:30px;height:30px;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent}
-.sw button[aria-pressed="true"]{border-color:#fff;transform:scale(1.1)}
-.sw input[type=color]{width:38px;height:30px;padding:2px}
-.dlg-actions{display:flex;gap:.55rem;margin-top:1.25rem}
+.sw{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.sw button{width:28px;height:28px;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent}
+.sw button[aria-pressed="true"]{border-color:var(--text)}
+.sw input[type=color]{width:36px;height:28px;padding:2px}
+.dlg-actions{display:flex;gap:.5rem;margin-top:1.1rem;flex-wrap:wrap}
+pre.detail{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.75rem;color:var(--text);font-size:.84rem;white-space:pre-wrap;margin-top:.6rem}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <div class="brand-badge">⚡</div>
-      <div>
-        <h1>لوحة المالك</h1>
-        <div class="sub">مراقبة الموقع الشخصي وتحدي اللعبة الشاملة</div>
-      </div>
+  <header>
+    <div>
+      <h1>لوحة المالك</h1>
+      <div class="sub" id="mode-desc">الموقع الشخصي والألعاب الفردية</div>
     </div>
-    <div class="live-pill"><span class="live-dot"></span>متصل بـ Firestore</div>
+    <button id="export-csv">تصدير CSV</button>
   </header>
 
   <div id="login" class="msg" hidden>
-    <p style="margin-bottom:.85rem;color:#e2e8f0">سجّل الدخول بحساب Google الخاص بك لعرض الإحصاءات وإدارة التحدي.</p>
+    <p style="margin-bottom:.8rem">سجّل الدخول بحساب Google الخاص بك لعرض الإحصاءات.</p>
     <button class="primary" id="signin">تسجيل الدخول بحساب Google</button>
     <p id="err" style="margin-top:.8rem;color:var(--danger)"></p>
   </div>
@@ -162,94 +73,70 @@ dialog input[type=text]{width:100%}
   <div id="app" hidden>
     <div class="bar">
       <div class="tabs">
-        <button id="tab-site" data-t="site" aria-pressed="true">🌐 الموقع الشخصي</button>
-        <button id="tab-challenge" data-t="challenge" aria-pressed="false">🏆 اللعبة الشاملة</button>
-        <button id="tab-archive" data-t="archive" aria-pressed="false">🗄️ الأرشيف</button>
+        <button id="tab-site" aria-pressed="true">الموقع الشخصي</button>
+        <button id="tab-challenge" aria-pressed="false">اللعبة الشاملة</button>
+        <button id="tab-archive" aria-pressed="false">الأرشيف</button>
       </div>
       <div class="tools">
+        <input type="text" id="search" placeholder="بحث بالاسم أو الجهاز..." style="width:190px">
+        <select id="filter-named" title="فلتر الأسماء">
+          <option value="all">كل الزوار</option>
+          <option value="named">الذين كتبوا اسماً</option>
+        </select>
         <select id="range">
           <option value="7">آخر 7 أيام</option>
           <option value="30">آخر 30 يوماً</option>
           <option value="0">كل الفترة</option>
         </select>
-        <button id="refresh">↻ تحديث</button>
+        <button id="refresh">تحديث</button>
         <button id="clear" class="danger">أرشفة سجل الموقع</button>
-        <button id="undo" hidden>تراجع عن الأرشفة</button>
-        <button id="season-archive" class="danger" hidden>أرشفة موسم التحدي</button>
+        <button id="undo" hidden>تراجع</button>
+        <button id="season-archive" class="danger" hidden>أرشفة الموسم</button>
         <button id="signout">خروج</button>
       </div>
     </div>
 
     <p id="note" class="note" hidden></p>
 
-    <!-- 1. الموقع الشخصي -->
     <section id="site-view">
-      <div class="banner site">
-        <div>
-          <b>إحصاءات الموقع الشخصي والألعاب الفردية</b>
-          <span>يتتبع الزيارات، العائدين، أسماء الزوار الاختيارية، وتشغيل الألعاب (غير مرتبط ببطولة اللعبة الشاملة).</span>
-        </div>
-        <span class="pill">Personal Portfolio</span>
-      </div>
-
       <div class="cards">
-        <div class="card" style="--accent:var(--site)"><small>زوار فريدون</small><b id="c-visitors">0</b></div>
-        <div class="card" style="--accent:var(--site2)"><small>زيارات الموقع</small><b id="c-visits">0</b></div>
-        <div class="card" style="--accent:var(--ok)"><small>زوار عائدون</small><b id="c-return">0</b></div>
-        <div class="card" style="--accent:var(--gold)"><small>مرات بدء اللعب</small><b id="c-plays">0</b></div>
+        <div class="card"><b id="c-visitors">0</b>زوار</div>
+        <div class="card"><b id="c-visits">0</b>زيارات الموقع</div>
+        <div class="card"><b id="c-return">0</b>زوار عائدون</div>
+        <div class="card"><b id="c-plays">0</b>مرات بدء اللعب</div>
       </div>
 
-      <div class="split-box">
-        <div class="split-head">
-          <span id="dev-mobile-lbl">الجوال: 0%</span>
-          <span id="dev-desk-lbl">الكمبيوتر: 0%</span>
-        </div>
-        <div class="split-track"><div class="split-fill" id="dev-bar" style="width:50%"></div></div>
-      </div>
-
-      <h2>🎮 اللعب حسب اللعبة</h2>
+      <h2>اللعب حسب اللعبة</h2>
       <div class="scroll"><table><thead><tr><th>اللعبة</th><th>مرات اللعب</th><th>لاعبون مختلفون</th></tr></thead><tbody id="games"></tbody></table></div>
 
-      <h2>👥 الزوار (اضغط على الصف لعرض السجل الكامل)</h2>
+      <h2>الزوار (اضغط على الصف لعرض السجل)</h2>
       <div class="scroll"><table><thead><tr><th>الزائر</th><th>الجهاز</th><th>أول دخول</th><th>آخر دخول</th><th>زيارات الموقع</th><th>مرات اللعب</th><th>الألعاب</th><th>إجراءات</th></tr></thead><tbody id="visitors"></tbody></table></div>
     </section>
 
-    <!-- 2. اللعبة الشاملة -->
     <section id="challenge-view" hidden>
-      <div class="banner ch">
-        <div>
-          <b>بطولة اللعبة الشاملة (4 مراحل بعداد تنازلي)</b>
-          <span>المراكز تُرتب بالأقل وقتاً إجمالياً؛ وعند التعادل يُقدّم الأسبق وقتاً. يمكنك تعديل الأسماء أو حذف النتائج.</span>
-        </div>
-        <span class="pill ch">Tournament Mode</span>
-      </div>
-
       <div class="cards">
-        <div class="card" style="--accent:var(--ch)"><small>محاولات مكتملة</small><b id="ch-runs">0</b></div>
-        <div class="card" style="--accent:var(--danger)"><small>محاولات فاشلة</small><b id="ch-fails">0</b></div>
-        <div class="card" style="--accent:var(--gold)"><small>أسرع وقت</small><b id="ch-best">—</b></div>
-        <div class="card" style="--accent:var(--ok)"><small>نسبة الإكمال</small><b id="ch-rate">0%</b></div>
+        <div class="card hi"><b id="ch-runs">0</b>محاولات مكتملة</div>
+        <div class="card"><b id="ch-fails">0</b>محاولات فاشلة</div>
+        <div class="card"><b id="ch-best">—</b>أسرع وقت</div>
+        <div class="card"><b id="ch-rate">0%</b>نسبة الإكمال</div>
       </div>
 
-      <h2>🏅 ترتيب المتصدرين (الموسم الحالي)</h2>
+      <h2>متوسط أوقات المراحل الأربع</h2>
+      <div class="stages-grid" id="stage-stats"></div>
+
+      <h2>ترتيب المتصدرين (اضغط على الصف للتفاصيل)</h2>
       <div class="scroll"><table><thead><tr><th>المركز</th><th>الاسم</th><th>الوقت الإجمالي</th><th>مراحل 1–4</th><th>الجهاز</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="runs-body"></tbody></table></div>
+
+      <h2>المحاولات الفاشلة</h2>
+      <div class="scroll"><table><thead><tr><th>الاسم</th><th>مرحلة السقوط</th><th>الجهاز / النظام</th><th>التاريخ</th></tr></thead><tbody id="fails-body"></tbody></table></div>
     </section>
 
-    <!-- 3. الأرشيف -->
     <section id="archive-view" hidden>
-      <div class="banner arch">
-        <div>
-          <b>الأرشيف الكامل (الموقع + مواسم التحدي السابقة)</b>
-          <span>سجلات محفوظة للرجوع إليها دون حذف أي بيانات تاريخية.</span>
-        </div>
-        <span class="pill" style="background:rgba(251,191,36,.16);color:var(--gold)">Archive</span>
-      </div>
-
-      <h2>📁 زوار الموقع المؤرشفون</h2>
+      <h2>زوار الموقع المؤرشفون</h2>
       <div class="scroll"><table><thead><tr><th>الزائر</th><th>الجهاز</th><th>أول دخول</th><th>آخر دخول</th><th>زيارات الموقع</th><th>مرات اللعب</th><th>إجراءات</th></tr></thead><tbody id="arch-visitors"></tbody></table></div>
 
-      <h2>🏆 مواسم التحدي المؤرشفة</h2>
-      <div class="scroll"><table><thead><tr><th>المركز</th><th>الاسم</th><th>الوقت الإجمالي</th><th>التاريخ</th></tr></thead><tbody id="runs-archive"></tbody></table></div>
+      <h2>مواسم التحدي المؤرشفة</h2>
+      <div class="scroll"><table><thead><tr><th>الموسم</th><th>المركز</th><th>الاسم</th><th>الوقت الإجمالي</th><th>التاريخ</th></tr></thead><tbody id="runs-archive"></tbody></table></div>
     </section>
   </div>
 </div>
@@ -276,6 +163,15 @@ dialog input[type=text]{width:100%}
   </div>
 </dialog>
 
+<dialog id="detail-dlg">
+  <b style="color:var(--text)">تفاصيل المحاولة</b>
+  <pre class="detail" id="detail-txt"></pre>
+  <div class="dlg-actions">
+    <button class="primary" id="detail-copy">نسخ النتيجة</button>
+    <button id="detail-close">إغلاق</button>
+  </div>
+</dialog>
+
 <script type="module">
 import { firebaseConfig } from './firebase-config.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -284,7 +180,7 @@ import { getFirestore, collection, doc, query, orderBy, limit, getDocs, getDoc, 
 
 const $ = id => document.getElementById(id);
 const GAMES = { 'easy-hack-game': 'اللعبة الشاملة', 'memory-grid': 'ذاكرة المربعات', 'guess-the-code': 'خمّن الرمز', 'follow-pattern': 'اتبع النمط', 'neural-link': 'الرابط العصبي', 'site': 'الموقع' };
-const PALETTE = ['#38BDF8', '#34D399', '#FBBF24', '#FB923C', '#FB7185', '#A78BFA', '#F472B6', '#94A3B8'];
+const PALETTE = ['#38BDF8', '#34D399', '#FBBF24', '#FB7185', '#94A3B8'];
 const MAX_EVENTS = 2000;
 const fmt = d => d.toLocaleString('ar-SA', { numberingSystem: 'latn', dateStyle: 'short', timeStyle: 'short' });
 const fmtMs = ms => Math.floor(ms / 60000) + ':' + ((ms % 60000) / 1000).toFixed(2).padStart(5, '0');
@@ -322,9 +218,12 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
   $('signout').onclick = () => signOut(auth);
   $('refresh').onclick = () => load();
   $('range').onchange = () => render();
+  $('search').oninput = () => render();
+  $('filter-named').onchange = () => render();
   $('tab-site').onclick = () => { tab = 'site'; render(); };
   $('tab-challenge').onclick = () => { tab = 'challenge'; render(); };
   $('tab-archive').onclick = () => { tab = 'archive'; render(); };
+  $('export-csv').onclick = () => exportCsv();
 
   onAuthStateChanged(auth, user => {
     $('login').hidden = !!user; $('app').hidden = !user;
@@ -347,13 +246,15 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
         const rSnap = await getDocs(query(collection(db, 'runs'), orderBy('ms', 'asc'), limit(200)));
         runs = rSnap.docs.map(d => ({ id: d.id, ...d.data(), tsDate: d.data().ts ? d.data().ts.toDate() : new Date(0) }));
         const aSnap = await getDocs(query(collection(db, 'attempts'), limit(200)));
-        attempts = aSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        attempts = aSnap.docs.map(d => ({ id: d.id, ...d.data(), tsDate: d.data().ts ? d.data().ts.toDate() : new Date(0) }));
       } catch (e) { extra += 'تعذر قراءة runs/attempts. '; }
       note(extra + (events.length >= MAX_EVENTS ? 'تم عرض آخر ' + MAX_EVENTS + ' سجل فقط.' : ''));
       render();
     } catch (e) { note('تعذر التحميل. (' + (e.code || e.message) + ')'); }
   }
   function note(t) { $('note').textContent = t; $('note').hidden = !t; }
+
+  const qText = () => $('search').value.trim().toLowerCase();
 
   function render() {
     $('tab-site').setAttribute('aria-pressed', tab === 'site');
@@ -367,6 +268,9 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
     $('clear').hidden = tab !== 'site';
     $('undo').hidden = !clears.length || tab !== 'site';
     $('season-archive').hidden = tab !== 'challenge';
+    $('filter-named').hidden = tab !== 'site';
+
+    $('mode-desc').textContent = tab === 'site' ? 'الموقع الشخصي والألعاب الفردية' : tab === 'challenge' ? 'بطولة اللعبة الشاملة (4 مراحل)' : 'الأرشيف الكامل للموقع والمواسم';
 
     if (tab === 'site') renderSite();
     else if (tab === 'challenge') renderChallenge();
@@ -378,18 +282,21 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
     const num = numbering(events);
     const days = +$('range').value, from = days ? Date.now() - days * 864e5 : 0;
     const ev = active.filter(e => e.ts.getTime() >= from);
-    const vs = aggregate(ev).sort((a, b) => b.last - a.last);
+    let vs = aggregate(ev).sort((a, b) => b.last - a.last);
+
+    const q = qText(), onlyNamed = $('filter-named').value === 'named';
+    vs = vs.filter(v => {
+      const m = meta[v.vid] || {};
+      const name = m.name || v.names[v.names.length - 1] || '';
+      if (onlyNamed && !name) return false;
+      if (!q) return true;
+      return (name + ' ' + (v.device || '') + ' ' + v.vid).toLowerCase().includes(q);
+    });
 
     $('c-visitors').textContent = vs.length;
     $('c-visits').textContent = vs.reduce((s, v) => s + v.visits, 0);
     $('c-return').textContent = vs.filter(v => v.visits >= 2).length;
     $('c-plays').textContent = vs.reduce((s, v) => s + v.plays, 0);
-
-    const mob = vs.filter(v => v.device === 'mobile').length;
-    const pct = vs.length ? Math.round((mob / vs.length) * 100) : 50;
-    $('dev-bar').style.width = pct + '%';
-    $('dev-mobile-lbl').textContent = `الجوال: ${pct}% (${mob})`;
-    $('dev-desk-lbl').textContent = `الكمبيوتر: ${100 - pct}% (${vs.length - mob})`;
 
     const g = {};
     vs.forEach(v => Object.entries(v.games).forEach(([k, n]) => { (g[k] = g[k] || { plays: 0, who: 0 }).plays += n; g[k].who++; }));
@@ -402,7 +309,7 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
       const m = meta[v.vid] || {};
       const baseName = m.name || (v.names[v.names.length - 1] ? v.names[v.names.length - 1] : 'زائر مجهول');
       const label = baseName + ' (#' + num.get(v.vid) + ')';
-      const tr = row([label, v.device === 'mobile' ? '📱 جوال' : '💻 كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays,
+      const tr = row([label, v.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays,
         Object.entries(v.games).map(([k, n]) => (GAMES[k] || k) + ' ×' + n).join('، ') || '—', '']);
       tr.className = 'row';
       if (m.color) tr.style.setProperty('--c', m.color);
@@ -410,7 +317,7 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
       if (m.color) first.firstChild.style.setProperty('--c', m.color);
 
       const box = document.createElement('div'); box.className = 'actions';
-      box.append(btn('✎ تسمية', () => openEdit(v.vid)));
+      box.append(btn('تسمية', () => openEdit(v.vid)));
       box.append(btn('أرشفة', () => archiveOne(v.vid)));
       tr.lastChild.append(box);
 
@@ -421,32 +328,48 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
       tr.onclick = () => { lg.hidden = !lg.hidden; };
       tb.append(tr, lg);
     });
-    if (!vs.length) tb.append(row(['لا توجد زيارات في السجل النشط', '', '', '', '', '', '', '']));
+    if (!vs.length) tb.append(row(['لا توجد زيارات مطابقة', '', '', '', '', '', '', '']));
   }
 
   function renderChallenge() {
-    const activeRuns = runs.filter(r => !r.archived).sort((a, b) => a.ms - b.ms || (a.tsDate - b.tsDate));
-    const activeFails = attempts.filter(a => !a.archived).length;
-    const total = activeRuns.length + activeFails;
-    const rate = total ? Math.round((activeRuns.length / total) * 100) : 0;
+    const q = qText();
+    const activeRuns = runs.filter(r => !r.archived && (!q || (r.name + ' ' + (r.device || '')).toLowerCase().includes(q)))
+      .sort((a, b) => a.ms - b.ms || (a.tsDate - b.tsDate));
+    const activeFails = attempts.filter(a => !a.archived && (!q || (a.name + ' ' + (a.device || '')).toLowerCase().includes(q)));
+    const total = activeRuns.length + activeFails.length;
 
     $('ch-runs').textContent = activeRuns.length;
-    $('ch-fails').textContent = activeFails;
+    $('ch-fails').textContent = activeFails.length;
     $('ch-best').textContent = activeRuns.length ? fmtMs(activeRuns[0].ms) : '—';
-    $('ch-rate').textContent = rate + '%';
+    $('ch-rate').textContent = total ? Math.round((activeRuns.length / total) * 100) + '%' : '0%';
+
+    // Stage averages
+    const stBox = $('stage-stats'); stBox.replaceChildren();
+    for (let i = 0; i < 4; i++) {
+      const vals = activeRuns.map(r => r.stages && r.stages[i] && r.stages[i].t).filter(n => typeof n === 'number');
+      const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length / 1000).toFixed(2) + 's' : '—';
+      stBox.append(Object.assign(document.createElement('div'), { className: 'st-box', innerHTML: `المرحلة ${i + 1}<b>${avg}</b>` }));
+    }
 
     const body = $('runs-body'); body.replaceChildren();
     activeRuns.forEach((r, i) => {
       const stagesTxt = Array.isArray(r.stages) ? r.stages.map((s, idx) => `م${idx + 1}:${((s.t || 0) / 1000).toFixed(1)}s`).join(' | ') : '—';
-      const tr = row([i < 3 ? ['🥇', '🥈', '🥉'][i] : '#' + (i + 1), r.name, fmtMs(r.ms), stagesTxt, r.device === 'mobile' ? '📱 جوال' : '💻 كمبيوتر', fmt(r.tsDate), '']);
-      if (i === 0) tr.className = 'top1';
+      const tr = row([i < 3 ? ['🥇', '🥈', '🥉'][i] : '#' + (i + 1), r.name, fmtMs(r.ms), stagesTxt, r.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(r.tsDate), '']);
+      tr.className = 'row' + (i === 0 ? ' me-top' : '');
       const box = document.createElement('div'); box.className = 'actions';
-      box.append(btn('✎ اسم', () => openRunEdit(r.id, r.name)));
+      box.append(btn('اسم', () => openRunEdit(r.id, r.name)));
       box.append(btn('حذف', () => deleteRun(r.id)));
       tr.lastChild.append(box);
+      tr.onclick = () => openRunDetail(r, i + 1);
       body.append(tr);
     });
     if (!activeRuns.length) body.append(row(['—', 'لا توجد محاولات مكتملة في الموسم الحالي', '', '', '', '', '']));
+
+    const fb = $('fails-body'); fb.replaceChildren();
+    activeFails.slice(0, 50).forEach(a => {
+      fb.append(row([a.name || 'مجهول', 'المرحلة ' + (a.failedStage || '?'), (a.device || '') + ' / ' + (a.os || ''), fmt(a.tsDate)]));
+    });
+    if (!activeFails.length) fb.append(row(['—', 'لا توجد محاولات فاشلة مسجلة', '', '']));
   }
 
   function renderArchive() {
@@ -458,7 +381,7 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
     vs.forEach(v => {
       const m = meta[v.vid] || {};
       const label = (m.name || 'زائر مجهول') + ' (#' + num.get(v.vid) + ')';
-      const tr = row([label, v.device === 'mobile' ? '📱 جوال' : '💻 كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays, '']);
+      const tr = row([label, v.device === 'mobile' ? 'جوال' : 'كمبيوتر', fmt(v.first), fmt(v.last), v.visits, v.plays, '']);
       if (m.archivedAt) tr.lastChild.append(btn('استرجاع', () => restoreOne(v.vid)));
       tb.append(tr);
     });
@@ -466,8 +389,40 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
 
     const archivedRuns = runs.filter(r => r.archived).sort((a, b) => a.ms - b.ms || (a.tsDate - b.tsDate));
     const arch = $('runs-archive'); arch.replaceChildren();
-    archivedRuns.forEach((r, i) => arch.append(row(['#' + (i + 1), r.name, fmtMs(r.ms), fmt(r.tsDate)])));
-    if (!archivedRuns.length) arch.append(row(['—', 'لا توجد مواسم مؤرشفة بعد', '', '']));
+    archivedRuns.forEach((r, i) => arch.append(row([r.seasonLabel || 'موسم سابق', '#' + (i + 1), r.name, fmtMs(r.ms), fmt(r.tsDate)])));
+    if (!archivedRuns.length) arch.append(row(['—', 'لا توجد مواسم مؤرشفة بعد', '', '', '']));
+  }
+
+  function openRunDetail(r, rank) {
+    const lines = [
+      `المركز: #${rank}`,
+      `الاسم: ${r.name}`,
+      `الوقت الإجمالي: ${fmtMs(r.ms)}`,
+      `الجهاز / النظام: ${r.device || '-'} / ${r.os || '-'}`,
+      `التاريخ: ${fmt(r.tsDate)}`,
+      'المراحل:',
+      ...(Array.isArray(r.stages) ? r.stages.map((s, idx) => `  م${idx + 1}: ${((s.t || 0) / 1000).toFixed(2)}s`) : [])
+    ];
+    $('detail-txt').textContent = lines.join('\n');
+    $('detail-copy').onclick = () => navigator.clipboard?.writeText($('detail-txt').textContent).catch(() => {});
+    $('detail-dlg').showModal();
+  }
+  $('detail-close').onclick = () => $('detail-dlg').close();
+
+  function exportCsv() {
+    let rows = [];
+    if (tab === 'challenge') {
+      rows = [['Rank', 'Name', 'TotalMs', 'Device', 'Date']];
+      runs.filter(r => !r.archived).sort((a, b) => a.ms - b.ms).forEach((r, i) => rows.push([i + 1, r.name, r.ms, r.device || '', fmt(r.tsDate)]));
+    } else {
+      const { active } = splitEvents(events, meta, clears);
+      rows = [['Visitor', 'Device', 'Visits', 'Plays', 'LastVisit']];
+      aggregate(active).forEach(v => rows.push([(meta[v.vid]?.name || v.vid), v.device || '', v.visits, v.plays, fmt(v.last)]));
+    }
+    const csv = rows.map(r => r.map(x => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: tab + '-report.csv' });
+    a.click();
   }
 
   function btn(text, fn) { const b = document.createElement('button'); b.className = 'small'; b.textContent = text; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
@@ -475,7 +430,7 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
 
   async function saveClears() { await setDoc(doc(db, 'settings', 'owner'), { clears }); }
   $('clear').onclick = async () => {
-    if (!confirm('سيُنقل سجل الموقع الحالي إلى الأرشيف ويبدأ العدّ من الصفر.')) return;
+    if (!confirm('نقل سجل الموقع الحالي إلى الأرشيف؟')) return;
     clears = [...clears, Date.now()];
     try { await saveClears(); render(); } catch (e) { clears.pop(); note('تعذر الحفظ.'); }
   };
@@ -496,10 +451,11 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
   }
 
   $('season-archive').onclick = async () => {
-    if (!confirm('نقل جميع نتائج ومحاولات الموسم الحالي إلى الأرشيف وبدء موسم جديد؟')) return;
+    const label = prompt('اكتب اسم الموسم للأرشيف:', 'الموسم 1 - ديسمبر 2026');
+    if (!label) return;
     try {
-      for (const r of runs.filter(x => !x.archived)) { await updateDoc(doc(db, 'runs', r.id), { archived: true }); r.archived = true; }
-      for (const a of attempts.filter(x => !x.archived)) { await updateDoc(doc(db, 'attempts', a.id), { archived: true }); a.archived = true; }
+      for (const r of runs.filter(x => !x.archived)) { await updateDoc(doc(db, 'runs', r.id), { archived: true, seasonLabel: label }); r.archived = true; r.seasonLabel = label; }
+      for (const a of attempts.filter(x => !x.archived)) { await updateDoc(doc(db, 'attempts', a.id), { archived: true, seasonLabel: label }); a.archived = true; }
       renderChallenge();
     } catch (e) { note('تعذر أرشفة الموسم.'); }
   };
